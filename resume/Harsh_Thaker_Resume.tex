@@ -1,0 +1,250 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.55in}
+\addtolength{\textheight}{1.05in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-5pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-6pt}]
+
+\pdfgentounicode=1
+
+\newcommand{\resumeItem}[1]{
+  \item\small{{#1 \vspace{-2pt}}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{
+  \begin{itemize}[leftmargin=0.15in, label={}]
+}
+
+\newcommand{\resumeSubHeadingListEnd}{
+  \end{itemize}
+}
+
+\newcommand{\resumeItemListStart}{
+  \begin{itemize}[leftmargin=0.20in]
+}
+
+\newcommand{\resumeItemListEnd}{
+  \end{itemize}\vspace{-5pt}
+}
+
+\begin{document}
+
+%----------HEADER----------
+
+\begin{center}
+    {\Huge \scshape Harsh Thaker} \\ \vspace{2pt}
+
+    \small
+    \raisebox{-0.1\height}\faPhone\ 8898329581 ~
+    \href{mailto:harshlthaker18@gmail.com}
+    {\faEnvelope\ harshlthaker18@gmail.com} ~
+    \href{https://www.linkedin.com/in/harsh-t-665427222/}
+    {\faLinkedin\ harsh-thaker} ~
+    \href{https://github.com/harshT1818}
+    {\faGithub\ harshT1818} ~
+    \href{https://portfolio-harsh-thaker.vercel.app/}
+    {\faGlobe\ portfolio}
+\end{center}
+
+\vspace{-8pt}
+
+%----------EXPERIENCE----------
+
+\section{Experience}
+
+\resumeSubHeadingListStart
+
+\resumeSubheading
+  {Product Associate}{July 2025 -- Present}
+  {Tailnode}{Gurugram, India}
+
+\resumeItemListStart
+
+\resumeItem{
+Own product execution across \textbf{4 B2B SaaS products} (survey admin, mobile collection, auditing, operations) running at \textbf{552K samples collected and 207K audited} monthly, peaking at \textbf{1{,}016 daily field agents}.
+}
+
+\resumeItem{
+Drive requirements for an \textbf{AI-assisted Survey Quality Control initiative}, defining validation workflows and quality criteria that catch survey-flow, logic, and consistency defects before deployment.
+}
+
+\resumeItem{
+Specified \textbf{and developed} the \textbf{Focused Question View for CATI surveys}: question navigation, skip logic, answer persistence across revisits, question-level timing, and failure states; owned QA, UAT, and release.
+}
+
+\resumeItem{
+Own data validation, \textbf{automated AI cleaning} (67K groups on a live workflow), weighting, reporting, and \textbf{client-facing APIs}; partner with Engineering on API behaviour, data models, and failure scenarios.
+}
+
+\resumeItem{
+Run \textbf{root-cause analysis} on production incidents using SQL, Google Analytics, and Firebase; contribute to Docker/CI-CD, API and regression testing, and release validation.
+}
+
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+
+%----------PROJECTS----------
+
+\section{Projects}
+
+\resumeSubHeadingListStart
+
+\resumeProjectHeading
+{\textbf{Kitna: Personal Finance Tracker} (TeasoVerse) $|$
+\emph{Next.js, TypeScript, Supabase, Postgres}}
+{2026 -- Present}
+
+\resumeItemListStart
+
+\resumeItem{
+Designed, built and shipped a \textbf{multi-user personal finance PWA} end to end: product definition, architecture, interface, database and deployment. \textbf{23 screens, 27 Postgres tables, 50 server actions and 24 migrations} live on Vercel, in daily use.
+}
+
+\resumeItem{
+Built the hard surfaces myself: \textbf{offline-first logging} on an IndexedDB queue, \textbf{voice capture} driven by a deterministic rules engine rather than an LLM, and a \textbf{bank-versus-ledger reconciliation} that names the probable cause of unexplained spend instead of only reporting a gap.
+}
+
+\resumeItem{
+Enforced a \textbf{pure-domain architecture} in which every money rule is a database-free function, giving \textbf{561 automated tests} plus SQL assertions executed against a real Postgres in CI; amounts held as integer paise to remove floating point error entirely.
+}
+
+\resumeItem{
+Hardened it for other people's money: \textbf{row-level security on every table}, magic-link auth, a server-rendered privacy mode that masks figures before first paint including screen reader output, \textbf{Sentry} error, trace and cron monitoring, and encrypted self-verifying backups every three days.
+}
+
+\resumeItemListEnd
+
+
+\resumeProjectHeading
+{\textbf{Survey Audio Intelligence \& ML Audit Assist} (Tailnode) $|$
+\emph{Python, ASR, Speaker Diarization}}
+{2026 -- Present}
+
+\resumeItemListStart
+
+\resumeItem{
+Building an evidence-first pipeline for Hindi/Hinglish survey audio: chunked speech recognition, speaker diarization, evidence extraction, and structured audit signals that prefill reviewer judgements rather than replace them.
+}
+
+\resumeItem{
+Defining evaluation around transcription error, speaker attribution, and the confidence a sample must clear before it may skip human review.
+}
+
+\resumeItemListEnd
+
+
+\resumeProjectHeading
+{\textbf{Wedding Experience Platform} $|$
+\emph{Next.js, TypeScript, Supabase}}
+{2026 -- Present}
+
+\resumeItemListStart
+
+\resumeItem{
+Mobile-first platform with tokenized per-guest invite links, segmentation, event-level access, RSVP workflows and admin operations, modelled to generalise across clients.
+}
+
+\resumeItemListEnd
+
+
+\resumeProjectHeading
+{\textbf{Product Operations Automation} $|$
+\emph{Google Apps Script, Slack API}}
+{2025 -- 2026}
+
+\resumeItemListStart
+
+\resumeItem{
+Eliminated a manual daily check-in with Apps Script and a Slack bot, and built an executive dashboard of P0/P1 priorities and blockers.
+}
+
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+
+%----------EDUCATION----------
+
+\section{Education}
+
+\resumeSubHeadingListStart
+
+\resumeSubheading
+  {National Institute of Technology Karnataka, Surathkal}
+  {Surathkal, Karnataka}
+  {B.Tech in Computer Science and Engineering}
+  {2021 -- 2025}
+
+\resumeSubHeadingListEnd
+
+
+%----------SKILLS----------
+
+\section{Skills}
+
+\begin{itemize}[leftmargin=0.15in, label={}]
+\small{\item{
+
+\textbf{Product}{:
+Product Management, Discovery, PRDs, Prioritization, Acceptance Criteria,
+Product Metrics, UAT, Release Management, Incident RCA, Accessibility} \\
+
+\textbf{AI \& Data}{:
+AI Product Development, LLM Workflows, MCP, AI Evaluation, ASR/Speech Pipelines,
+SQL, Data Modelling, Google Analytics, Firebase, Funnel Analysis} \\
+
+\textbf{Engineering}{:
+Python, TypeScript, Next.js, React, REST APIs, Postgres, Supabase, Row-Level Security,
+PWAs, Service Workers, Docker, CI/CD, GitHub Actions, Vercel, Sentry, Automated Testing,
+QA \& API Testing, Git, Figma}
+
+}}
+\end{itemize}
+
+\end{document}
