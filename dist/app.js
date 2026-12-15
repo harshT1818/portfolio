@@ -9,7 +9,7 @@ const themeMeta = document.querySelector('meta[name="theme-color"]');
 function syncTheme() {
   const dark = root.dataset.theme === 'dark';
   themeButton.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
-  themeMeta.content = dark ? '#0a0a0b' : '#fafafa';
+  themeMeta.content = dark ? '#1a1614' : '#f7f1e8';
 }
 function applyTheme(next) {
   root.dataset.theme = next;
@@ -55,6 +55,7 @@ document.querySelectorAll('[data-copy-email]').forEach(button => button.addEvent
 
 /* Header: border once scrolled, a hairline reading-progress bar. */
 const header = document.querySelector('.site-header');
+const hero = document.querySelector('.hero');
 const progress = document.querySelector('.scroll-progress span');
 let scrollQueued = false;
 function onScroll() {
@@ -62,6 +63,7 @@ function onScroll() {
   const max = document.documentElement.scrollHeight - innerHeight;
   header.classList.toggle('is-scrolled', scrollY > 8);
   progress.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
+  if (hero && motionOK() && scrollY < 1400) hero.style.setProperty('--sy', Math.round(scrollY));
 }
 addEventListener('scroll', () => { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScroll); } }, { passive: true });
 onScroll();
@@ -208,6 +210,32 @@ if (pipeline) {
     pipeline.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') play(); });
   } else {
     replay.hidden = true;
+  }
+}
+
+/* Workflows: steps enter in order when scrolled into view, then a highlight runs through them once. */
+const flows = [...document.querySelectorAll('[data-flow]')];
+flows.forEach(flow => [...flow.children].forEach((step, i) => step.style.setProperty('--i', i)));
+function runFlow(flow) {
+  flow.classList.remove('is-run');
+  void flow.offsetWidth;
+  flow.classList.add('is-run');
+}
+if (motionOK() && 'IntersectionObserver' in window) {
+  const flowObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const flow = entry.target;
+    flow.classList.add('is-on');
+    flow.classList.remove('is-armed');
+    setTimeout(() => runFlow(flow), flow.children.length * 140 + 350);
+    flowObserver.unobserve(flow);
+  }), { rootMargin: '0px 0px -15% 0px' });
+  flows.forEach(flow => { flow.classList.add('is-armed'); flowObserver.observe(flow); });
+  if (finePointer.matches) {
+    document.querySelectorAll('[data-flow-host]').forEach(host => host.addEventListener('pointerenter', () => {
+      const flow = host.querySelector('[data-flow]');
+      if (flow?.classList.contains('is-on')) runFlow(flow);
+    }));
   }
 }
 
@@ -361,7 +389,7 @@ function showStory(key, trigger) {
   if (!story) return;
   opener = trigger;
   const keys = Object.keys(stories);
-  document.querySelector('#story-number').textContent = `${keys.indexOf(key) + 1} of ${keys.length} · ${labelCase(story.label)}`;
+  document.querySelector('#story-number').textContent = `Case study ${keys.indexOf(key) + 1} of ${keys.length} · ${labelCase(story.label)}`;
   let html = `<article class="story">`;
   html += section('context', 'Context', `<h2 id="story-title">${story.title}</h2><p class="story-lead">${story.lead}</p><div class="story-meta">${story.tags.map(tag => `<span>${tag}</span>`).join('')}</div>`, 'story-intro');
   html += section('role', 'My contribution', `<p>${story.role}</p>`);
@@ -378,6 +406,9 @@ function showStory(key, trigger) {
   question = 0;
   selectedAnswers = [null, null, null];
   renderDemo();
+  openDialog();
+}
+function openDialog() {
   dialog.classList.remove('is-closing');
   dialog.showModal();
   document.body.classList.add('dialog-open');
@@ -391,7 +422,25 @@ function closeDialog() {
   dialog.classList.add('is-closing');
   dialog.addEventListener('animationend', () => { dialog.classList.remove('is-closing'); dialog.close(); }, { once: true });
 }
+/* Build notes, field notes and the metrics method live in <template>s and open in the same dialog. */
+function showDoc(key, trigger) {
+  const tpl = document.getElementById(`doc-${key}`);
+  if (!tpl) return;
+  opener = trigger;
+  const data = tpl.dataset;
+  const content = document.querySelector('#story-content');
+  content.innerHTML = '<article class="story"><section class="story-section story-intro" id="doc-intro" data-toc="Overview"><h2 id="story-title"></h2><p class="story-lead"></p><div class="story-meta"></div></section></article>';
+  const article = content.firstElementChild;
+  article.querySelector('#story-title').textContent = data.title;
+  article.querySelector('.story-lead').textContent = data.lead;
+  const meta = article.querySelector('.story-meta');
+  (data.tags ? data.tags.split('|') : []).forEach(tag => { const chip = document.createElement('span'); chip.textContent = tag; meta.append(chip); });
+  article.append(tpl.content.cloneNode(true));
+  document.querySelector('#story-number').textContent = data.label;
+  openDialog();
+}
 document.querySelectorAll('[data-story]').forEach(button => button.addEventListener('click', () => showStory(button.dataset.story, button)));
+document.querySelectorAll('[data-doc]').forEach(button => button.addEventListener('click', () => showDoc(button.dataset.doc, button)));
 dialog.querySelector('.close-dialog').addEventListener('click', closeDialog);
 dialog.addEventListener('cancel', event => { event.preventDefault(); closeDialog(); });
 /* The dialog is modal, so it has to close before the contact anchor can scroll to the form. */

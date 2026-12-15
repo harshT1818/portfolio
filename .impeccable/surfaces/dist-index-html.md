@@ -10,19 +10,19 @@ related_targets: []
 Scope: full redesign of the single-page portfolio (hero, metrics, selected work + case-study dialog, projects, experience, notes, about, contact, footer). Simulator page out of scope.
 Mode: Experience (portfolio; the work leads), with Persuade's clear primary action.
 Audience and job: see PRODUCT.md. Proof: real metrics with method note, case stories, Kitna/LifeProve evidence and screenshots.
-Constraints: static HTML/CSS/JS; light primary + dark toggle; cobalt accent; Title Case button labels (brief); no invented outcomes; WCAG AA.
+Constraints: static HTML/CSS/JS; light primary + dark toggle; no invented outcomes; no dropdowns on projects (user, 2026-12-16); WCAG AA.
 
 ## Direction contract
 
-THESIS: A product person's working file, not a template portfolio: the page reads like a well-run product spec, ruled, quiet and exact, where every number sits in mono with its source. It refuses the category default of gradient hero, avatar and skill bars.
+THESIS: A builder's workbench in print: cream paper, ink outlines and pastel blocks, where every piece of work is shown as the workflow it runs. Visitors see how things move before they read why.
 
-OWN-WORLD: Alabaster #FAFAFA ground, white #FFFFFF raised cards on 1px #E5E7EB rules, slate ink #0F172A / #475569, one cobalt #2563EB accent used for action and live state only. Geist for prose and headings with tight tracking, Geist Mono only for figures, dates, tags and metadata. Charcoal #0A0A0B / #141416 dark twin.
+OWN-WORLD: Cream #F7F1E8 paper, ink #2A211D 2px outlines with hard offset shadows, pastel blocks (blue #A9D5E4, pink #E5A9B5, lilac #D7CDEE, mint #BFE4CF, butter #F3DF9C). Space Grotesk for everything, uppercase for labels and buttons; Space Mono for step numbers, dates and figures. Warm charcoal #1A1614 dark twin with cream ink.
 
-STORY: The visitor sees the role and the four-product workflow in motion, the operating scale in sourced figures, then opens case studies laid out as decision documents with a sticky contents rail, skims his own products with screenshots, and contacts him by copy-email toast, form, or résumé.
+STORY: Name and role, the four-product workflow on a tilted card, a marquee of skills, the Define/Build/Deliver/Improve loop, sourced operating scale, Tailnode case studies each with its workflow, own products as image-led rows with five-step workflows and repo evidence, then experience, notes, about and a pink contact band.
 
-FIRST VIEWPORT: Left: status pill (pulse) "Open to APM & AI PM roles", H1 "Product thinking. Engineering depth.", two-line value proposition, primary "View Selected Work", secondary "Copy Email", quiet LinkedIn and Résumé links, credentials in mono. Right: the product-scope pipeline card, Configure → Collect → Audit → Operate, which plays the signature sequence.
+FIRST VIEWPORT: Left: four pastel chips (role, AI products, builder, open to APM roles with pulse), "HARSH THAKER" in huge uppercase, "Product thinking. Engineering depth.", value proposition, "View My Work", "Copy Email", LinkedIn. Right: the pipeline card tilted over a pink back plate, playing its sequence.
 
-FORM: seed: none (pinned). Pinned by the brief: "Minimalist, technical, and editorial (inspired by Linear, Vercel, and Stripe)", "Clean off-white/alabaster background (#FAFAFA) with subtle crisp borders (#E5E7EB) and high-contrast slate typography", "Pair a sharp geometric sans-serif (Inter, Geist, or Plus Jakarta Sans) with a monospace font", plus the hero spec (status pill, headline, 2-line value proposition, primary and secondary CTA). Signature interaction: a sample token travels the four-product pipeline once on load, lighting each stage; replays on hover or focus.
+FORM: seed: none (pinned). Pinned by the user: primary reference thaisafernandes.com (neo-brutalist pastel: cream ground, outlined cards with hard shadows, pastel header bands with icon tiles and arrow buttons, tilted sticker labels, highlighted heading words, marquee band, stat tiles, patterned contact band, dark footer); secondary reference nicolasbackal.com (image beside a bold role/company/year line, short paragraph, one action). User: "I don't want my projects to have a drop down... I want workflows." Signature: every project and case study carries a visible numbered workflow that assembles on scroll and runs a highlight through its steps once, replaying on hover.
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
 

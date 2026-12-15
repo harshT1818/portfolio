@@ -1,65 +1,70 @@
 # Design system — Harsh Thaker portfolio
 
-Minimal, technical and editorial, in the spirit of Linear, Vercel and Stripe. Light is the primary theme and dark is its charcoal twin. The site uses one accent colour. Content must stay honest: no metric or claim the evidence can't back. See PRODUCT.md for why.
+Neo-brutalist pastel paper. The primary reference is thaisafernandes.com and the secondary is nicolasbackal.com. The page uses cream stock, 2px ink outlines, hard offset shadows and pastel blocks. Every piece of work is shown as the **workflow** it runs, and none of it is hidden behind a dropdown. Content must stay honest: no metric or claim the evidence can't back. See PRODUCT.md for why.
 
-Source of truth: `dist/styles.css` (tokens at the top), `dist/app.js` (motion behaviour).
+Source of truth: `dist/styles.css` (tokens at the top) and `dist/app.js` (behaviour).
 
 ## Colour
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--bg` | #fafafa | #0a0a0b | Page |
-| `--surface` | #ffffff | #141416 | Cards, dialog, form |
-| `--sunken` | #f4f4f5 | #0f0f11 | Wells, previews |
-| `--line` | #e5e7eb | #26262b | Borders, dividers |
-| `--line-strong` | #d4d4d8 | #36363d | Hover and focus borders |
-| `--ink` | #0f172a | #f8fafc | Headings, primary text |
-| `--secondary` | #475569 | #b4b4bd | Body copy |
-| `--muted` | #5f6b7c | #8e8e98 | Meta and mono labels (still ≥ 4.5:1) |
-| `--accent` | #2563eb | #2563eb | Primary button, focus, active nav |
-| `--accent-ink` | #1d4ed8 | #86a8ff | Accent-coloured text and links |
-| `--accent-soft` / `--accent-line` | #eff4ff / #c7d7fb | #111a2e / #263b66 | Chips, badges, highlights |
+| `--bg` | #f7f1e8 | #1a1614 | Page (cream / warm charcoal) |
+| `--bg-2` | #efe6d8 | #211c19 | Banded sections (numbers) |
+| `--paper` | #fffaf3 | #272019 | Cards, inputs, dialog panels |
+| `--ink` | #2a211d | #f3e8d8 | Text, outlines, shadows |
+| `--ink-2` | #4a3f38 | #d9cbb8 | Body copy |
+| `--muted` | #6a5d54 | #ab9c8b | Meta, captions |
+| `--blue` `--pink` `--lilac` `--mint` `--butter` | #a9d5e4 #e5a9b5 #d7cdee #bfe4cf #f3df9c | #2c5a69 #77404c #4c426d #2d5c45 #6a5722 | Blocks, bands, chips, outcome steps |
+| `--on-c` | #2a211d | #f8efe2 | Text placed on a pastel |
 
-Use only one accent. Status colours (`--ok`, `--error`) appear only on form feedback.
+Each card or tile sets `--c` (and features also set `--c2`) to one of the pastels. Text on a pastel always uses `--on-c`.
 
-## Typography
+## Type
 
-- **Geist** for all text. **Geist Mono** for metrics, badges, tags, crumbs and the status pill.
-- h1: `clamp(42px, 5.6vw, 68px)`, line-height 1.02, tracking -0.035em, weight 600.
-- Section h2: `clamp(28px, 3.2vw, 38px)`, line-height 1.12, tracking -0.03em.
-- Body: 16px, line-height 1.6. Minimum text size is 12px.
-- Headings use `text-wrap: balance` and paragraphs use `text-wrap: pretty`.
-- Button and nav labels are in Title Case.
+- **Space Grotesk** (400–700) for everything. Buttons, nav, chips, stickers and labels are uppercase with tracking of .04–.08em.
+- **Space Mono** for step numbers, dates, metric notes and metadata.
+- Hero name: `clamp(56px, 9vw, 120px)`, uppercase, line-height .92.
+- Section h2: `clamp(36px, 5vw, 56px)`, centred, with one word marked `.hl` (a pink underline bar that draws in).
 
-## Space, layout and shape
+## Shape and depth
 
-- 8pt grid: `--s1` 4 · `--s2` 8 · `--s3` 12 · `--s4` 16 · `--s5` 24 · `--s6` 32 · `--s7` 48 · `--s8` 64 · `--s9` 96.
-- Container: `min(1120px, 100% - 64px)`. Breakpoints are 1020, 860 and 560px.
-- Radii: 8 for controls, 10 for chips and small cards, 14 for cards and the dialog.
-- Cards are bordered surfaces in a bento grid. Never nest a card inside a card, never put a one-sided accent bar on a box, and never put an eyebrow or kicker above a heading (case meta sits below the title).
-- Touch targets are at least 44px.
+- Outline: `--bw: 2px` in solid `--ink`. Radii: 6px (`--r`) and 10px (`--r-lg`).
+- Shadows are hard offsets with no blur: `--sh-sm` 2px, `--sh` 4px, `--sh-lg` 7px, and 10px on the dialog.
+- **Hover:** cards lift with `translate(-3px,-3px)` and their shadow grows. Buttons lift 2px.
+- **Press:** a button moves `translate(4px,4px)` and its shadow drops to 0.
+- **Tilted frames:** the hero pipeline card and the project screenshots sit at ±1.5–2° over a pastel back plate. The plate is a pseudo-element on an **outer wrapper** (`.pipeline-wrap`, `.frame`), so it can paint behind the transformed card. On hover the frame straightens and the plate rotates further.
+- 8pt spacing scale `--s1`–`--s9`. Container `min(1200px, 100% - 64px)`. Breakpoints are 1080, 860 and 600px.
+
+## Components
+
+- **Card** (`.card`): a pastel `card-band` with an icon tile that hangs over the band edge and an arrow button or status chip. The body holds the meta line, title, text, workflow, tags and a text link.
+- **Workflow** (`ol.flow[data-flow]`): numbered steps. It runs vertically in cards and horizontally (`.flow-wide`, five steps with arrow connectors) in feature rows. The last step (`.flow-out`) is the outcome and is filled with `--c`. `.flow-planned` uses dashed nodes and connectors for work that hasn't been built.
+- **Feature row** (`.feature`): media beside the body (secondary reference). The body holds the logo, title, a bold role line, the status chip, copy, the workflow, `.proof` evidence chips with a visible caveat, tags, and "Read Build Notes".
+- **Sticker** (`.sticker`): a tilted label above a section heading, taken from the reference.
+- **Marquee:** an ink band of honest skill phrases. It pauses on hover and stays static under reduced motion.
+- **Dialog:** case studies (`data-story`, data in app.js) and build notes, field notes and the metrics method (`data-doc`, from `<template id="doc-*">` in index.html). Each has a sticky contents list.
 
 ## Motion
 
-Easing is `--ease: cubic-bezier(.16,1,.3,1)`. Durations: `--t-fast` 150ms for hover and press, `--t` 220ms for state changes, `--t-slow` 420ms for the dialog and disclosures.
+Easing is `--ease` cubic-bezier(.16,1,.3,1) and `--spring` cubic-bezier(.34,1.56,.64,1). Durations: 150, 220 and 420ms.
 
-| Effect | Where | Notes |
-|---|---|---|
-| Hero entrance | `.motion .hero-in` | Opacity, 14px rise and blur. 0.6s with a 50ms stagger. |
-| Pipeline token | `[data-pipeline]` | Plays once. Can be replayed with a button or by hovering. |
-| Scroll reveals | `[data-reveal]`, `[data-reveal-group]` | IntersectionObserver. Armed only below the fold. |
-| Count-up metrics | `[data-count]` | easeOutExpo. Screen readers get the final values in sr-only text. |
-| Timeline draw | `.is-drawn` | Rail scales in when the section enters view. |
-| Disclosures | `::details-content` + `interpolate-size` | Height and opacity. |
-| Dialog | `@keyframes` in and out, `.is-closing` | TOC marker follows the active section. |
-| Theme switch | View Transitions | Circular reveal from the toggle. |
-| Spotlight | `--mx` / `--my` on cards | Pointer only. |
-| Nav | Sliding indicator, scroll progress bar | |
-| Toast | Copy email | `role=status`. |
-| Status pulse | `.pulse` | Runs 3 times and then stops. No infinite decorative loops. |
+| Effect | Where |
+|---|---|
+| Hero entrance: rise with a slight rotation, 70ms stagger | `.motion .hero-in` |
+| Pipeline token and stage lighting, replay button and hover | `[data-pipeline]` |
+| Hero shapes drift and rotate with scroll | `.shape`, `--sy` from JS |
+| Marquee | `.marquee-track`, 38s linear, pauses on hover |
+| Section reveals: rise and un-rotate, sticker springs in, `.hl` bar draws | `[data-reveal]`, `[data-reveal-group]` |
+| Workflow assembly, then one highlight pass; replays on card hover | `.flow.is-armed / .is-on / .is-run` |
+| Count-up metrics | `[data-count]` |
+| Timeline rail draws | `.timeline.is-drawn` |
+| Card lift and press, icon tilt, arrow rotation, quarter tiles hop | hover states |
+| Dialog springs in with a slight rotation | `dialog[open]` |
+| Toast springs up tilted | `.toast.is-visible` |
+| Theme change: circular reveal | View Transitions |
 
-**Reduced motion:** the inline head script adds `html.motion` only when `prefers-reduced-motion` is not `reduce`. All entrance states live under `.motion`, so without it everything renders in its final state. Counters show final values and the pipeline replay button is hidden.
+**Reduced motion:** the head script adds `html.motion` only when reduced motion is off. Every hidden or entering state is scoped under `.motion` or armed by JS, so without it the page renders complete and still. The shapes stop drifting and the marquee stays static.
 
 ## Accessibility floor
 
-WCAG 2.1 AA, with a visible `:focus-visible` ring in the accent colour. Decorative SVGs carry `aria-hidden`. Every control has a real label. The dialog uses native `<dialog>` with `overscroll-behavior: contain`.
+WCAG 2.1 AA. There is a 3px ink focus ring. All targets are at least 44px. Decorative SVGs, shapes, the marquee and the strip are `aria-hidden`. Workflows are real ordered lists with labels. The dialog is a native `<dialog>`, and focus returns to the button that opened it.
