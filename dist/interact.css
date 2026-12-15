@@ -1,0 +1,31 @@
+/* Interaction layer, after aucadian.com.au. Every rule here targets classes or attributes that
+   interact.js adds, so without the script the page is exactly the base design. */
+
+/* Cursor: a white disc in difference blend inverts whatever it passes over (dark on cream, light on ink). */
+.cur{position:fixed;inset:0;z-index:90;pointer-events:none;mix-blend-mode:difference}
+.cur-trail{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.cur-head{position:absolute;left:-46px;top:-46px;width:92px;height:92px;display:grid;place-items:center;opacity:0;will-change:transform,opacity}
+.cur-head>*{grid-area:1/1}
+.cur-disc{width:100%;height:100%;border-radius:50%;background:#fff}
+.cur-ico{width:30px;height:30px;color:#000;stroke-width:2.4;opacity:0;transform:scale(.5) rotate(-24deg);transition:opacity .18s ease-out,transform .4s var(--spring)}
+.cur[data-mode=arrow] .cur-ico{opacity:1;transform:none;transition-delay:.05s}
+html.cursor-solo,html.cursor-solo *{cursor:none!important}
+
+/* Letter roll */
+.roll{display:inline-flex;flex-wrap:wrap}
+.roll-word{display:inline-flex;white-space:nowrap}
+.roll-sp{width:.3em}
+.roll-ch{position:relative;display:inline-block;overflow:hidden;line-height:1.25}
+.roll-face,.roll-clone{display:block;transition:transform .26s var(--ease);transition-delay:calc(var(--i,0) * 12ms)}
+.roll-clone{position:absolute;left:0;top:0;width:100%;transform:translateY(110%);-webkit-user-select:none;user-select:none}
+.roll-link:hover .roll-face,.roll-link:focus-visible .roll-face,[data-cursor=arrow]:hover .text-link .roll-face{transform:translateY(-110%)}
+.roll-link:hover .roll-clone,.roll-link:focus-visible .roll-clone,[data-cursor=arrow]:hover .text-link .roll-clone{transform:translateY(0)}
+
+/* Pointer tilt: the card leans toward the pointer and its back plate falls away behind it. */
+.tilt{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d}
+.tilt::before{translate:0 0 -36px}
+.tilt>.pipeline,.tilt>.frame-inner{translate:0 0 20px}
+.motion .pipeline-wrap.hero-in{animation-fill-mode:backwards}
+
+/* Marquee leans into fast scrolling (--mq-skew from interact.js). */
+.marquee-track span{transform:skewX(var(--mq-skew,0deg))}
