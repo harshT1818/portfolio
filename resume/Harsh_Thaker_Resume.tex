@@ -143,19 +143,33 @@ Run \textbf{root-cause analysis} on production incidents using SQL, Google Analy
 \resumeItemListStart
 
 \resumeItem{
-Designed, built and shipped a \textbf{multi-user personal finance PWA} end to end: product definition, architecture, interface, database and deployment. \textbf{23 screens, 27 Postgres tables, 50 server actions and 24 migrations} live on Vercel, in daily use.
+Designed and shipped a \textbf{multi-user personal finance PWA} with \textbf{Claude Code} as the engineering team, owning product, architecture, data model and verification: \textbf{23 screens, 27 Postgres tables}, live and in daily use.
 }
 
 \resumeItem{
-Built the hard surfaces myself: \textbf{offline-first logging} on an IndexedDB queue, \textbf{voice capture} driven by a deterministic rules engine rather than an LLM, and a \textbf{bank-versus-ledger reconciliation} that names the probable cause of unexplained spend instead of only reporting a gap.
+Designed \textbf{offline-first logging}, \textbf{voice capture} on a deterministic rules engine rather than an LLM, and a \textbf{bank-versus-ledger reconciliation} that names the probable cause of unexplained spend.
 }
 
 \resumeItem{
-Enforced a \textbf{pure-domain architecture} in which every money rule is a database-free function, giving \textbf{561 automated tests} plus SQL assertions executed against a real Postgres in CI; amounts held as integer paise to remove floating point error entirely.
+Made every money rule a database-free pure function, so AI-written code is held to \textbf{561 automated tests} and SQL assertions in CI; \textbf{row-level security} on every table, integer-paise amounts, encrypted backups.
+}
+
+\resumeItemListEnd
+
+
+\resumeProjectHeading
+{\textbf{LifeProve: Weekly Planner \& Habit Tracker} $|$
+\emph{Next.js, TypeScript, Supabase, Claude API}}
+{Dec 2026 -- Present}
+
+\resumeItemListStart
+
+\resumeItem{
+Took a \textbf{habit and planning PWA} from first commit to deployment in \textbf{12 days} with Claude Code, putting correctness where generated code cannot drift: \textbf{35 RLS tables}, schema rules, \textbf{488 automated checks}.
 }
 
 \resumeItem{
-Hardened it for other people's money: \textbf{row-level security on every table}, magic-link auth, a server-rendered privacy mode that masks figures before first paint including screen reader output, \textbf{Sentry} error, trace and cron monitoring, and encrypted self-verifying backups every three days.
+Designed \textbf{auditable scoring} where every point carries its rule and reason, ran a \textbf{security review} (4 fixes, 58 regression checks), and gated the \textbf{LLM pipeline} behind cited evidence and user approval.
 }
 
 \resumeItemListEnd
@@ -236,7 +250,7 @@ Product Management, Discovery, PRDs, Prioritization, Acceptance Criteria,
 Product Metrics, UAT, Release Management, Incident RCA, Accessibility} \\
 
 \textbf{AI \& Data}{:
-AI Product Development, LLM Workflows, MCP, AI Evaluation, ASR/Speech Pipelines,
+AI Product Development, AI-Assisted Development (Claude Code), LLM Workflows, MCP, AI Evaluation, ASR/Speech Pipelines,
 SQL, Data Modelling, Google Analytics, Firebase, Funnel Analysis} \\
 
 \textbf{Engineering}{:
