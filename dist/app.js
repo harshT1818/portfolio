@@ -1,32 +1,224 @@
 const root = document.documentElement;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+const motionOK = () => !reduceMotion.matches;
+
+/* Theme: a circular reveal from the toggle where View Transitions exist. */
 const themeButton = document.querySelector('.theme-toggle');
+const themeMeta = document.querySelector('meta[name="theme-color"]');
 function syncTheme() {
   const dark = root.dataset.theme === 'dark';
   themeButton.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#101318' : '#ffffff';
+  themeMeta.content = dark ? '#0a0a0b' : '#fafafa';
+}
+function applyTheme(next) {
+  root.dataset.theme = next;
+  try { localStorage.setItem('harsh-theme', next); } catch {}
+  syncTheme();
 }
 themeButton.addEventListener('click', () => {
-  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem('harsh-theme', root.dataset.theme); } catch {}
-  syncTheme();
+  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  if (!document.startViewTransition || !motionOK()) { applyTheme(next); return; }
+  const box = themeButton.getBoundingClientRect();
+  const x = box.left + box.width / 2;
+  const y = box.top + box.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const transition = document.startViewTransition(() => applyTheme(next));
+  transition.ready.then(() => {
+    document.documentElement.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+      { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)', pseudoElement: '::view-transition-new(root)' }
+    );
+  }).catch(() => {});
 });
 syncTheme();
 
+/* Toast and one-click email copy. */
 const email = 'harshlthaker18@gmail.com';
-const copyButton = document.querySelector('.copy-email');
-let copyTimer;
-copyButton.addEventListener('click', async () => {
+const toast = document.querySelector('.toast');
+const toastText = toast.querySelector('.toast-text');
+let toastTimer;
+function showToast(message) {
+  toastText.textContent = message;
+  toast.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2600);
+}
+document.querySelectorAll('[data-copy-email]').forEach(button => button.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(email);
-    copyButton.firstChild.textContent = 'Copied ';
-    document.querySelector('.copy-status').textContent = 'Email address copied to clipboard.';
-    clearTimeout(copyTimer);
-    copyTimer = setTimeout(() => { copyButton.firstChild.textContent = 'Copy email '; }, 2500);
+    showToast('Email copied: ' + email);
   } catch {
-    document.querySelector('.copy-status').classList.remove('sr-only');
-    document.querySelector('.copy-status').textContent = email;
+    showToast('Copy didn’t work. Email: ' + email);
   }
+}));
+
+/* Header: border once scrolled, a hairline reading-progress bar. */
+const header = document.querySelector('.site-header');
+const progress = document.querySelector('.scroll-progress span');
+let scrollQueued = false;
+function onScroll() {
+  scrollQueued = false;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  header.classList.toggle('is-scrolled', scrollY > 8);
+  progress.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
+}
+addEventListener('scroll', () => { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScroll); } }, { passive: true });
+onScroll();
+
+/* Mobile menu. */
+const nav = document.querySelector('#site-nav');
+const menuButton = document.querySelector('.menu-toggle');
+function setMenu(open) {
+  nav.classList.toggle('is-open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+menuButton.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+nav.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); menuButton.focus(); }
 });
+document.addEventListener('click', event => {
+  if (nav.classList.contains('is-open') && !nav.contains(event.target) && !menuButton.contains(event.target)) setMenu(false);
+});
+
+/* Active section in the nav, with a sliding underline. */
+const sectionLinks = [...nav.querySelectorAll('a[href^="#"]')];
+const indicator = nav.querySelector('.nav-indicator');
+function moveIndicator(link) {
+  if (!link) { indicator.style.setProperty('--o', 0); return; }
+  const navBox = nav.getBoundingClientRect();
+  const box = link.getBoundingClientRect();
+  indicator.style.setProperty('--x', `${box.left - navBox.left + 12}px`);
+  indicator.style.setProperty('--w', ((box.width - 24) / 100).toFixed(3));
+  indicator.style.setProperty('--o', 1);
+}
+if ('IntersectionObserver' in window) {
+  const visible = new Set();
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => entry.isIntersecting ? visible.add(entry.target.id) : visible.delete(entry.target.id));
+    const current = sectionLinks.find(link => visible.has(link.hash.slice(1)));
+    sectionLinks.forEach(link => link === current ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'));
+    moveIndicator(current);
+  }, { rootMargin: '-90px 0px -55% 0px' });
+  sectionLinks.forEach(link => { const target = document.querySelector(link.hash); if (target) sectionObserver.observe(target); });
+  addEventListener('resize', () => moveIndicator(sectionLinks.find(link => link.hasAttribute('aria-current'))));
+}
+
+/* Scroll reveals: armed only for content below the fold, so nothing visible is hidden. */
+const revealTargets = [...document.querySelectorAll('[data-reveal], [data-reveal-group]')];
+if (motionOK() && 'IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('is-in');
+    entry.target.classList.remove('is-armed');
+    revealObserver.unobserve(entry.target);
+  }), { rootMargin: '0px 0px -12% 0px' });
+  revealTargets.forEach(target => {
+    if (target.getBoundingClientRect().top < innerHeight * 0.9) return;
+    if (target.matches('[data-reveal-group]')) [...target.children].forEach((child, i) => child.style.setProperty('--i', Math.min(i, 5)));
+    target.classList.add('is-armed');
+    revealObserver.observe(target);
+  });
+}
+
+/* Timeline rule draws down when it enters. */
+const timeline = document.querySelector('[data-timeline]');
+if (timeline && 'IntersectionObserver' in window) {
+  new IntersectionObserver((entries, observer) => entries.forEach(entry => {
+    if (entry.isIntersecting) { timeline.classList.add('is-drawn'); observer.disconnect(); }
+  }), { rootMargin: '0px 0px -20% 0px' }).observe(timeline);
+} else if (timeline) timeline.classList.add('is-drawn');
+
+/* Figures count up once, with tabular numerals so nothing shifts. */
+const counters = [...document.querySelectorAll('[data-count]')];
+function format(value, decimals) {
+  return value.toLocaleString('en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+}
+function runCounter(el) {
+  const target = parseFloat(el.dataset.count);
+  const decimals = Number(el.dataset.decimals || 0);
+  const suffix = el.dataset.suffix || '';
+  const final = el.textContent;
+  const start = performance.now();
+  const duration = 1100;
+  function frame(now) {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(2, -10 * t);
+    el.textContent = t < 1 ? format(target * eased, decimals) + suffix : final;
+    if (t < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+if (motionOK() && 'IntersectionObserver' in window && counters.length) {
+  const counterObserver = new IntersectionObserver((entries, observer) => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    counters.forEach((el, i) => setTimeout(() => runCounter(el), i * 90));
+    observer.disconnect();
+  }, { threshold: 0.4 });
+  counterObserver.observe(counters[0].closest('.metrics-grid'));
+}
+
+/* Signature: a sample travels the four-product pipeline once, lighting each stage. */
+const pipeline = document.querySelector('[data-pipeline]');
+if (pipeline) {
+  const steps = [...pipeline.querySelectorAll('.pipeline-step')];
+  const body = pipeline.querySelector('.pipeline-body');
+  const replay = pipeline.querySelector('.pipeline-replay');
+  let timers = [];
+  let playing = false;
+  function measure() {
+    const nodes = steps.map(step => step.querySelector('.pipeline-node').getBoundingClientRect());
+    const top = body.getBoundingClientRect().top;
+    const first = nodes[0].top + nodes[0].height / 2 - top;
+    const last = nodes[nodes.length - 1].top + nodes[nodes.length - 1].height / 2 - top;
+    pipeline.style.setProperty('--rail-top', `${first}px`);
+    pipeline.style.setProperty('--rail-h', `${last - first}px`);
+    return nodes.map(node => node.top + node.height / 2 - top - first);
+  }
+  function play() {
+    if (playing || !motionOK()) return;
+    playing = true;
+    timers.forEach(clearTimeout);
+    const offsets = measure();
+    const run = 2400;
+    const total = offsets[offsets.length - 1] || 1;
+    pipeline.style.setProperty('--run', `${run}ms`);
+    pipeline.classList.add('is-armed');
+    pipeline.classList.remove('is-playing');
+    steps.forEach(step => step.classList.remove('is-lit'));
+    void pipeline.offsetWidth;
+    pipeline.classList.add('is-playing');
+    /* Light each stage as the token reaches it, following the same ease-out curve. */
+    const easeInverse = p => p >= 1 ? 1 : -Math.log2(1 - p) / 10;
+    steps.forEach((step, i) => {
+      const at = Math.min(1, easeInverse(Math.min(.999, offsets[i] / total))) * run;
+      timers.push(setTimeout(() => step.classList.add('is-lit'), Math.max(60, at)));
+    });
+    timers.push(setTimeout(() => { playing = false; }, run + 200));
+  }
+  measure();
+  addEventListener('resize', measure);
+  replay.addEventListener('click', () => { playing = false; play(); });
+  if (motionOK()) {
+    pipeline.classList.add('is-armed');
+    const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+    fontsReady.then(() => setTimeout(play, 650));
+    pipeline.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') play(); });
+  } else {
+    replay.hidden = true;
+  }
+}
+
+/* Pointer spotlight on cards. */
+if (finePointer.matches) {
+  document.querySelectorAll('[data-spotlight]').forEach(card => card.addEventListener('pointermove', event => {
+    const box = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${event.clientX - box.left}px`);
+    card.style.setProperty('--my', `${event.clientY - box.top}px`);
+  }));
+}
 
 const stories = {
   survey: {
@@ -96,8 +288,13 @@ const stories = {
     measures: [ ['Recovery', 'Successful submission after an error.'], ['User effort', 'Repeat-entry time and form abandonment.'] ]
   }
 };
+
+/* Case-study dialog with a sticky contents rail. */
 const dialog = document.querySelector('#story-dialog');
+const dialogScroll = dialog.querySelector('.dialog-scroll');
+const tocList = dialog.querySelector('#story-toc');
 let opener;
+let tocObserver;
 const demoQuestions = [
   { title: 'What makes a product feel reliable?', answers: ['Predictable behavior', 'Clear feedback', 'Recovery when something goes wrong'] },
   { title: 'Where would you start with a complex workflow?', answers: ['Understand the user’s task', 'Map the failure paths', 'Define success clearly'] },
@@ -108,7 +305,7 @@ let selectedAnswers = [null, null, null];
 function renderDemo() {
   const host = document.querySelector('#interactive-demo');
   if (!host) return;
-  host.innerHTML = `<div class="demo-head"><span>ILLUSTRATIVE INTERACTION</span><span>QUESTION ${question + 1} OF 3</span></div><div class="demo-progress"><span style="width:${(question + 1) / 3 * 100}%"></span></div><h4 id="demo-question">${demoQuestions[question].title}</h4><div aria-labelledby="demo-question" role="group">${demoQuestions[question].answers.map((answer, i) => `<button class="demo-answer" data-answer="${i}" aria-pressed="${selectedAnswers[question] === i}">${answer}</button>`).join('')}</div><div class="demo-nav"><button data-step="-1" ${question === 0 ? 'disabled' : ''}>← Previous</button><span>Go back. Your answer stays.</span><button data-step="1" ${question === 2 ? 'disabled' : ''}>Next →</button></div>`;
+  host.innerHTML = `<div class="demo-head"><span>Illustrative interaction</span><span>Question ${question + 1} of 3</span></div><div class="demo-progress"><span style="width:${(question + 1) / 3 * 100}%"></span></div><h4 id="demo-question">${demoQuestions[question].title}</h4><div aria-labelledby="demo-question" role="group">${demoQuestions[question].answers.map((answer, i) => `<button class="demo-answer" type="button" data-answer="${i}" aria-pressed="${selectedAnswers[question] === i}">${answer}</button>`).join('')}</div><div class="demo-nav"><button type="button" data-step="-1" ${question === 0 ? 'disabled' : ''}>Previous</button><span>Go back. Your answer stays.</span><button type="button" data-step="1" ${question === 2 ? 'disabled' : ''}>Next</button></div>`;
   host.querySelectorAll('[data-answer]').forEach(button => button.addEventListener('click', () => {
     selectedAnswers[question] = Number(button.dataset.answer);
     host.querySelectorAll('[data-answer]').forEach(option => option.setAttribute('aria-pressed', String(option === button)));
@@ -121,58 +318,99 @@ function renderDemo() {
     if (!control.disabled) control.focus(); else host.querySelector(`[data-step="${-step}"]`).focus();
   }));
 }
+function labelCase(label) {
+  return label.split(' · ').map(part => {
+    const lower = part.toLowerCase().replace(/\bai\b/g, 'AI').replace(/\bcrm\b/g, 'CRM');
+    return lower.charAt(0).toUpperCase() + lower.slice(1);
+  }).join(' · ');
+}
+function section(id, title, inner, extraClass = '') {
+  return `<section class="story-section ${extraClass}" id="story-${id}" data-toc="${title}"><h3>${title}</h3>${inner}</section>`;
+}
+function moveTocMarker(link) {
+  const marker = tocList.querySelector('.toc-marker');
+  if (!marker || !link) return;
+  marker.style.setProperty('--y', `${link.offsetTop}px`);
+  marker.style.setProperty('--h', `${link.offsetHeight}px`);
+}
+function buildToc() {
+  const sections = [...dialog.querySelectorAll('[data-toc]')];
+  tocList.innerHTML = sections.map(s => `<li><a href="#${s.id}">${s.dataset.toc}</a></li>`).join('') + '<span class="toc-marker" aria-hidden="true"></span>';
+  const links = [...tocList.querySelectorAll('a')];
+  links.forEach(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    dialog.querySelector(link.hash).scrollIntoView({ behavior: motionOK() ? 'smooth' : 'auto', block: 'start' });
+  }));
+  const setCurrent = link => {
+    links.forEach(l => l === link ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
+    moveTocMarker(link);
+  };
+  setCurrent(links[0]);
+  tocObserver?.disconnect();
+  if (!('IntersectionObserver' in window)) return;
+  const seen = new Set();
+  tocObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target.id) : seen.delete(entry.target.id));
+    const first = sections.find(s => seen.has(s.id));
+    if (first) setCurrent(links.find(l => l.hash === `#${first.id}`));
+  }, { root: dialogScroll, rootMargin: '0px 0px -60% 0px' });
+  sections.forEach(s => tocObserver.observe(s));
+}
 function showStory(key, trigger) {
   const story = stories[key];
   if (!story) return;
   opener = trigger;
-  document.querySelector('#story-number').textContent = story.number;
-  document.querySelector('#story-content').innerHTML = `<article class="story"><span class="story-label">${story.label}</span><h2 id="story-title">${story.title}</h2><p class="story-lead">${story.lead}</p><div class="story-meta">${story.tags.map(tag => `<span>${tag}</span>`).join('')}</div><section class="story-section"><h3>My contribution</h3><p>${story.role}</p></section><section class="story-section"><h3>${story.decisionsHeading || 'Decisions that mattered'}</h3><ul>${story.decisions.map(decision => `<li>${decision}</li>`).join('')}</ul></section><section class="story-section outcome"><h3>What changed</h3><p>${story.outcome}</p></section>${story.demo ? '<section class="story-section"><h3>Try the interaction</h3><p>A simplified illustration of navigation and answer retention.</p><div id="interactive-demo" class="demo"></div></section>' : ''}<section class="story-section"><h3>How I’d evaluate it</h3><div class="measurement">${story.measures.map(([name, detail]) => `<div><strong>${name}</strong><span>${detail}</span></div>`).join('')}</div><p class="evidence-note">Measurement criteria, not quantified results. Verified impact data will be added when available.</p></section></article>`;
-  if (story.scale) {
-    const section = document.createElement('section');
-    section.className = 'story-section product-scale';
-    const heading = document.createElement('h3');
-    heading.textContent = 'Product scale';
-    const copy = document.createElement('p');
-    copy.textContent = story.scale;
-    section.append(heading, copy);
-    document.querySelector('.story .outcome').after(section);
-  }
+  const keys = Object.keys(stories);
+  document.querySelector('#story-number').textContent = `${keys.indexOf(key) + 1} of ${keys.length} · ${labelCase(story.label)}`;
+  let html = `<article class="story">`;
+  html += section('context', 'Context', `<h2 id="story-title">${story.title}</h2><p class="story-lead">${story.lead}</p><div class="story-meta">${story.tags.map(tag => `<span>${tag}</span>`).join('')}</div>`, 'story-intro');
+  html += section('role', 'My contribution', `<p>${story.role}</p>`);
+  html += section('decisions', story.decisionsHeading || 'Decisions that mattered', `<ul>${story.decisions.map(d => `<li>${d}</li>`).join('')}</ul>`);
+  html += section('outcome', 'What changed', `<p>${story.outcome}</p>`, 'outcome');
+  if (story.scale) html += section('scale', 'Product scale', '<p class="scale-copy"></p>', 'product-scale');
+  if (story.demo) html += section('demo', 'Try the interaction', '<p>A simplified illustration of navigation and answer retention.</p><div id="interactive-demo" class="demo"></div>');
+  html += section('evaluate', 'How I’d evaluate it', `<div class="measurement">${story.measures.map(([name, detail]) => `<div><strong>${name}</strong><span>${detail}</span></div>`).join('')}</div><p class="evidence-note">Measurement criteria, not quantified results. Verified impact data will be added when available.</p>`);
+  html += `</article>`;
+  document.querySelector('#story-content').innerHTML = html;
+  /* The intro heading reads as the article title, so the rail labels it without repeating it. */
+  dialog.querySelector('#story-context > h3').remove();
+  if (story.scale) dialog.querySelector('.scale-copy').textContent = story.scale;
   question = 0;
   selectedAnswers = [null, null, null];
   renderDemo();
+  dialog.classList.remove('is-closing');
   dialog.showModal();
   document.body.classList.add('dialog-open');
-  dialog.scrollTop = 0;
-  document.querySelector('.close-dialog').focus();
+  dialogScroll.scrollTop = 0;
+  buildToc();
+  dialog.querySelector('.close-dialog').focus();
+}
+function closeDialog() {
+  if (!dialog.open || dialog.classList.contains('is-closing')) return;
+  if (!motionOK()) { dialog.close(); return; }
+  dialog.classList.add('is-closing');
+  dialog.addEventListener('animationend', () => { dialog.classList.remove('is-closing'); dialog.close(); }, { once: true });
 }
 document.querySelectorAll('[data-story]').forEach(button => button.addEventListener('click', () => showStory(button.dataset.story, button)));
-document.querySelector('.close-dialog').addEventListener('click', () => dialog.close());
-// The dialog is modal, so it has to close before the contact anchor can scroll to the form.
-document.querySelector('.dialog-contact').addEventListener('click', () => dialog.close());
+dialog.querySelector('.close-dialog').addEventListener('click', closeDialog);
+dialog.addEventListener('cancel', event => { event.preventDefault(); closeDialog(); });
+/* The dialog is modal, so it has to close before the contact anchor can scroll to the form. */
+dialog.querySelector('.dialog-contact').addEventListener('click', event => {
+  event.preventDefault();
+  closeDialog();
+  const go = () => document.querySelector('#contact').scrollIntoView({ behavior: motionOK() ? 'smooth' : 'auto' });
+  if (dialog.open) dialog.addEventListener('close', go, { once: true }); else go();
+});
 dialog.addEventListener('click', event => {
   if (event.target !== dialog) return;
   const bounds = dialog.getBoundingClientRect();
-  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeDialog();
 });
 dialog.addEventListener('close', () => {
   document.body.classList.remove('dialog-open');
+  tocObserver?.disconnect();
   opener?.focus({ preventScroll: true });
 });
-
-const navigation = [...document.querySelectorAll('nav a')];
-if ('IntersectionObserver' in window) {
-  const visibleSections = new Set();
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) visibleSections.add(entry.target.id); else visibleSections.delete(entry.target.id);
-    }
-    const current = navigation.find(link => visibleSections.has(link.hash.slice(1)));
-    navigation.forEach(link => {
-      if (link === current) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
-    });
-  }, { rootMargin: '-90px 0px -45% 0px' });
-  navigation.forEach(link => observer.observe(document.querySelector(link.hash)));
-}
 
 /* Contact form: validate in the browser, then hand the message off. */
 const contactForm = document.querySelector('#contact-form');
@@ -240,7 +478,7 @@ contactForm.addEventListener('submit', async event => {
       Object.keys(FIELD_RULES).forEach(name => contactForm.elements[name].setAttribute('aria-invalid', 'false'));
       setFormStatus(sent, 'ok');
     } catch {
-      setFormStatus(`That didn't go through. Please email ${email} directly.`, 'error');
+      setFormStatus(`That didn’t go through. Please email ${email} directly.`, 'error');
     } finally {
       submitButton.disabled = false;
     }
