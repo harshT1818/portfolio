@@ -44,7 +44,7 @@ Each card or tile sets `--c` (and features also set `--c2`) to one of the pastel
 - **Lab:** sliders, result tiles and two single-series step charts. They share one x axis and never one y axis. Every charted value is also in a table.
 - **Sticker** (`.sticker`): a tilted label above a section heading, taken from the reference.
 - **Marquee:** an ink band of honest skill phrases. It pauses on hover and stays static under reduced motion.
-- **Dialog:** secondary projects, field notes and the metrics method (`data-doc`, from `<template id="doc-*">` in index.html). Flagship case studies are pages, never dialogs. Each has a sticky contents list.
+- **Dialog:** secondary projects, field notes and the metrics method (`data-doc`, from `<template id="doc-*">` in index.html). Flagship case studies are pages, never dialogs. LifeProve is a secondary project with a shorter page of its own, linked from its card. Each has a sticky contents list.
 
 ## Motion
 

@@ -145,3 +145,12 @@ input.wt-input{max-width:120px}
 }
 .case-shot .media-caption{color:var(--on-c)}
 @media (max-width:600px){.case-table caption{padding:var(--s3) var(--s4);border-bottom:var(--line)}}
+
+/* Screenshots in a case study */
+.case-section>h3{margin-top:var(--s6);font-size:22px;line-height:1.2;letter-spacing:-.02em}
+.case-section .doc-shot{margin-top:var(--s5)}
+.doc-shot a{display:block}
+@media (min-width:601px){.flow-wide.flow-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flow-4 li:not(:last-child)::after{display:block}}
+.shot-pair{display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:var(--s6);margin-top:var(--s5)}
+.shot-pair .doc-shot{margin:0}
+@media (max-width:600px){.shot-pair{gap:var(--s4)}}

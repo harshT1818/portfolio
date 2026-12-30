@@ -5,6 +5,7 @@ A static portfolio built around three case studies: AI survey cleaning, Focused 
 ## Features
 
 - Three case studies, each at its own address under `/work/`
+- A shorter case study for LifeProve, linked from More Projects
 - A branching survey walkthrough with skip logic, saved answers, per-question timing and validation
 - An AI Product Decision Lab at `/lab/`, using 60 made-up survey answers
 - Ship It, a product management simulator, at `/simulator/`
@@ -68,7 +69,7 @@ dist/
 scripts/          Local server and checks
 ```
 
-To change a case study, edit its `index.html`. The header and footer are repeated in each page under `work/` and `lab/`, so change them in all four, and in the home page. To add one, copy an existing folder, then add it to the home page and the "Next case study" links.
+To change a case study, edit its `index.html`. The header and footer are repeated in each page under `work/` and `lab/`, so change them in every one, and in the home page. To add one, copy an existing folder, then add it to the home page and the "Next case study" links.
 
 Add figures only with their reporting period and what they do and don't show.
 

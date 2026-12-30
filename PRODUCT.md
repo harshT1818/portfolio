@@ -33,7 +33,7 @@ Read alongside a résumé PDF (served at /Harsh_Thaker_Resume.pdf) and LinkedIn.
 ## Evidence on Hand
 - Tailnode operating figures for 1–28 September 2026 and dated historical peaks, with a method note (in the page).
 - Four work stories: AI cleaning and Focused Question View (dist/work/), audit allocation and the failed-submission fix (templates in dist/index.html).
-- Project facts for Kitna and LifeProve counted from their repositories; screenshots at dist/assets/projects/ (Kitna's is privacy-masked, LifeProve's uses test data).
+- Project facts for Kitna and LifeProve counted from their repositories; screenshots at dist/assets/projects/ (Kitna's is privacy-masked, LifeProve's show a made-up person and made-up data, never real results).
 - Résumé: resume/Harsh_Thaker_Resume.tex and dist/Harsh_Thaker_Resume.pdf.
 - Absent, do not fabricate: usage figures for personal projects, measured impact or time saved for work features, testimonials, employer logos.
 

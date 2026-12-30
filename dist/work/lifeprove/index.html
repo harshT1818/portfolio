@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LifeProve — Harsh Thaker</title>
+  <meta name="description" content="LifeProve is a weekly planner and habit tracker: plan the week, act on it, look back, carry one change forward. The problem, the features and the tech.">
+  <meta name="theme-color" content="#f7f1e8">
+  <link rel="canonical" href="https://portfolio-harsh-thaker.vercel.app/work/lifeprove/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Harsh Thaker">
+  <meta property="og:title" content="LifeProve">
+  <meta property="og:description" content="LifeProve is a weekly planner and habit tracker: plan the week, act on it, look back, carry one change forward. The problem, the features and the tech.">
+  <meta property="og:url" content="https://portfolio-harsh-thaker.vercel.app/work/lifeprove/">
+  <meta property="og:image" content="https://portfolio-harsh-thaker.vercel.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>try{const s=localStorage.getItem('harsh-theme');const t=(s==='dark'||s==='light')?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const r=document.documentElement;r.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#1a1614':'#f7f1e8';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('motion')}catch{}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/interact.css">
+  <link rel="stylesheet" href="/work/work.css">
+  <script src="/site.js" defer></script>
+  <script src="/interact.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="identity" href="/" aria-label="Harsh Thaker, home"><span class="monogram" aria-hidden="true">HT</span></a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="/#work">Case Studies</a><a href="/#projects">More Projects</a><a href="/#experience">Experience</a><a href="/#about">About</a><a href="/Harsh_Thaker_Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a><a class="nav-contact" href="/#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark mode"><svg class="icon moon" aria-hidden="true"><use href="/icons.svg#moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="/icons.svg#sun"/></svg></button>
+        <a class="btn btn-sm btn-pink nav-cta" href="/#contact">Get in Touch</a>
+        <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"/></svg></button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <main id="main" class="case" style="--c:var(--lilac)">
+    <header class="case-head">
+      <div class="container case-head-grid has-media">
+        <div>
+          <p class="case-crumb"><a href="/#projects"><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-left"/></svg>More projects</a></p>
+          <h1>LifeProve</h1>
+          <p class="case-lead">A weekly planner and habit tracker for people who have already given up on one. Plan the week, act on it each day, look back, and carry one change forward.</p>
+          <dl class="case-facts"><div><dt>Type</dt><dd>My own product</dd></div><div><dt>Status</dt><dd>Pre-launch, used by me</dd></div><div><dt>Built with</dt><dd>Next.js, TypeScript, Supabase, Claude Code</dd></div></dl>
+        </div>
+        <div class="feature-media media-phone case-shot" style="--c2:var(--butter)"><div class="frame"><div class="frame-inner"><img src="/assets/projects/lifeprove-today-phone.webp" alt="LifeProve Today screen on a phone: the next planned block with a start button, and the day’s habits" width="640" height="1385"></div></div><p class="media-caption">Today. Demo data.</p></div>
+      </div>
+    </header>
+
+    <div class="container case-layout">
+      <nav class="story-toc case-toc" aria-label="On this page"><p class="toc-label">On this page</p><ol data-page-toc><li><a href="#why">Why I started it</a></li><li><a href="#problem">Problem</a></li><li><a href="#loop">The loop</a></li><li><a href="#features">Main features</a></li><li><a href="#decision">A decision I changed</a></li><li><a href="#tech">Tech</a></li><li><a href="#role">My role</a></li><li><a href="#outcome">What changed for me</a></li><li><a href="#status">Where it stands</a></li></ol></nav>
+      <div class="case-body">
+        <section class="case-brief" aria-labelledby="brief-title">
+          <h2 id="brief-title">In short</h2>
+          <dl class="brief"><div><dt>Problem</dt><dd>Planners get dropped when one missed day turns into guilt.</dd></div><div><dt>Approach</dt><dd>Plan the whole week, rest included, and show the reason behind every point.</dd></div><div><dt>Outcome</dt><dd>I plan my weeks, read, learn more and track my diet. That’s my own experience, not a measured result.</dd></div><div><dt>Not proven</dt><dd>Whether it helps anyone else keep a plan going.</dd></div></dl>
+        </section>
+
+        <section class="case-section" id="why" aria-labelledby="why-title">
+          <h2 id="why-title">Why I started it</h2>
+          <p>I built LifeProve to track and manage my own life. At work, I manage my corporate compliance with discipline and tracking. I wanted to bring the same to my personal life: health, discipline, learning and everything else that matters.</p>
+        </section>
+
+        <section class="case-section" id="problem" aria-labelledby="problem-title">
+          <h2 id="problem-title">Problem</h2>
+          <p>People who like structure often still drop their planner. A missed day breaks the streak and brings guilt. Logging turns into a second job. Every hour is expected to be productive, and scores move for reasons nobody can see.</p>
+          <p>LifeProve is designed for people, mostly in their 20s, who have tried a planner or habit tracker before and given it up. That’s the audience I’m designing for, not one I’ve tested with yet.</p>
+        </section>
+
+        <section class="case-section" id="loop" aria-labelledby="loop-title">
+          <h2 id="loop-title">The loop</h2>
+          <p>Everything in the app serves one weekly loop.</p>
+          <ol class="flow flow-wide flow-4" data-flow aria-label="The LifeProve weekly loop"><li><span class="flow-n">01</span><strong>Plan</strong><span>All 168 hours, rest included</span></li><li><span class="flow-n">02</span><strong>Act</strong><span>Log it in a tap or two</span></li><li><span class="flow-n">03</span><strong>Look back</strong><span>Planned against actual</span></li><li class="flow-out"><span class="flow-n">04</span><strong>Carry forward</strong><span>One change for next week</span></li></ol>
+        </section>
+
+        <section class="case-section" id="features" aria-labelledby="features-title">
+          <h2 id="features-title">Main features</h2>
+          <p>The person in these screenshots, “Alex Morgan”, and all the numbers are made up for the demo.</p>
+          <h3>A plan for the whole week</h3>
+          <p>Sleep, meals and downtime are planned like work is. Blocks can be fixed, flexible or optional, and a tick marks what happened without changing the plan.</p>
+          <figure class="doc-shot"><a href="/assets/projects/lifeprove-plan-desktop.webp" target="_blank" rel="noopener"><img src="/assets/projects/lifeprove-plan-desktop.webp" alt="LifeProve weekly planner on a desktop: seven days of colour-coded blocks for work, meals, learning, downtime and sleep, with finished blocks ticked" width="1800" height="1125" loading="lazy"><span class="sr-only"> (opens the full-size image in a new tab)</span></a><figcaption>The weekly plan. Demo data. Select the image to see it full size.</figcaption></figure>
+          <h3>An honest look back</h3>
+          <p>Progress compares the hours planned with the hours logged, names the biggest gap in one sentence, then lists each life area. While a week is under way, it only judges the part that has already happened.</p>
+          <figure class="doc-shot"><a href="/assets/projects/lifeprove-progress-desktop.webp" target="_blank" rel="noopener"><img src="/assets/projects/lifeprove-progress-desktop.webp" alt="LifeProve progress screen on a desktop: rings for habits, performance and attention, and planned hours compared with logged hours for each life area" width="1800" height="1062" loading="lazy"><span class="sr-only"> (opens the full-size image in a new tab)</span></a><figcaption>Progress, midway through a demo week. Demo data. Select the image to see it full size.</figcaption></figure>
+          <h3>Food, and a game with one player</h3>
+          <p>Meals are logged in everyday measures such as a roti or a katori of dal. Habits, workouts and weight have their own trackers.</p>
+          <p>Each finished week, month and quarter can become a collectible card, rated 0 to 99 from six attributes. The formula is on the back. There’s no leaderboard: the only rival is your own last card.</p>
+          <div class="shot-pair"><figure class="doc-shot"><img src="/assets/projects/lifeprove-nutrition-phone.webp" alt="LifeProve nutrition screen on a phone: calories and nutrients against the day’s targets, with breakfast listed food by food" width="640" height="1385" loading="lazy"><figcaption>Nutrition, by meal. Demo data.</figcaption></figure><figure class="doc-shot"><img src="/assets/projects/lifeprove-cards-phone.webp" alt="LifeProve cards screen on a phone: a bronze player card rated 63 with six attribute scores" width="640" height="1385" loading="lazy"><figcaption>The live weekly card. Demo data.</figcaption></figure></div>
+        </section>
+
+        <section class="case-section" id="decision" aria-labelledby="decision-title">
+          <h2 id="decision-title">A decision I changed</h2>
+          <p>In the first version of the cards, days with nothing logged were left out of the rating. That was kind, but it had a loophole: three good days could rate the same as seven.</p>
+          <p>Now an empty day is still stored as “not recorded”, never as a failure, but the rating treats it as a day when nothing was done. Weeks marked as illness, travel, family or rest are protected and cost nothing.</p>
+          <p>The trade-off is real: this adds some of the pressure the product set out to avoid. Only testing with other people will show whether the balance is right.</p>
+          <details class="artifact"><summary>Other rules that keep the score fair</summary><div class="artifact-body"><ul>
+            <li>Every point stores the rule that produced it and a sentence saying why.</li>
+            <li>Making up for a slip can never earn more than the slip cost.</li>
+            <li>Extra gym sessions, long work days and short nights never raise a rating.</li>
+            <li>A finished card is frozen, so a later rule change can’t rewrite it.</li>
+          </ul></div></details>
+        </section>
+
+        <section class="case-section" id="tech" aria-labelledby="tech-title">
+          <h2 id="tech-title">Tech</h2>
+          <div class="table-wrap"><table class="case-table"><caption>What it’s built with, and why it matters to the product</caption><thead><tr><th scope="col">Part</th><th scope="col">Used for</th></tr></thead><tbody>
+            <tr><th scope="row">Next.js, React and TypeScript</th><td data-label="Used for">One web app that installs on a phone or a computer</td></tr>
+            <tr><th scope="row">Supabase Postgres</th><td data-label="Used for">Accounts and data. Row-level security on all 49 tables keeps each person’s entries private at the database level</td></tr>
+            <tr><th scope="row">Claude API</th><td data-label="Used for">Optional AI. It puts answers into words, while the app does the counting. It can suggest a change to the plan or log, but nothing is saved until the user confirms</td></tr>
+            <tr><th scope="row">Automated checks</th><td data-label="Used for">More than 600 checks on scoring, cards, nutrition, security and more, all passing on 30 December 2026. They show the rules work as written, not that the rules are the right ones</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section class="case-section" id="role" aria-labelledby="role-title">
+          <h2 id="role-title">My role</h2>
+          <p>This is my own product. I decide the product rules, the data model and the security boundaries, and hold every change to them. Claude Code writes much of the implementation.</p>
+        </section>
+
+        <section class="case-section" id="outcome" aria-labelledby="outcome-title">
+          <h2 id="outcome-title">What changed for me</h2>
+          <p>I plan my weeks now. I’ve started reading, I’m learning more, and I track my diet, down to vitamins and minerals.</p>
+          <p>This is my own experience, not a measured result.</p>
+        </section>
+
+        <section class="case-section" id="status" aria-labelledby="status-title">
+          <h2 id="status-title">Where it stands</h2>
+          <ul>
+            <li>It’s deployed, and I’m the only user. The beta with other people hasn’t started.</li>
+            <li>I have no usage or retention figures, and no evidence yet that it works for anyone else.</li>
+            <li>The starting habits and life areas still reflect one person’s life. A new user can edit them, but their first view isn’t neutral.</li>
+          </ul>
+        </section>
+
+        <a class="case-next" href="/work/ai-survey-cleaning/"><span>Next case study</span><strong>AI survey cleaning <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"/></svg></strong></a>
+      </div>
+    </div>
+
+    <section class="case-talk" aria-labelledby="talk-title">
+      <div class="container">
+        <h2 id="talk-title">Want to talk through this one?</h2>
+        <div class="contact-actions">
+          <a class="btn btn-blue" href="mailto:harshlthaker18@gmail.com?subject=LifeProve">Email Me <svg class="icon" aria-hidden="true"><use href="/icons.svg#mail"/></svg></a>
+          <button class="btn" type="button" data-copy-email>Copy Email <svg class="icon" aria-hidden="true"><use href="/icons.svg#copy"/></svg></button>
+          <a class="btn" href="/Harsh_Thaker_Resume.pdf" target="_blank" rel="noopener">Résumé PDF <svg class="icon" aria-hidden="true"><use href="/icons.svg#file"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-name" href="/"><span class="monogram" aria-hidden="true">HT</span>Harsh Thaker · Survey, data-quality and AI products</a>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/harsh-t-665427222/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://github.com/harshT1818" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="/Harsh_Thaker_Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+        <button type="button" data-copy-email>Copy Email</button>
+      </div>
+      <a class="btn btn-sm btn-pink back-top" href="#main">Back to Top <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-up"/></svg></a>
+    </div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"/></svg><span class="toast-text"></span></div>
+</body>
+</html>
