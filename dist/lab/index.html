@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Product Decision Lab — Harsh Thaker</title>
+  <meta name="description" content="An interactive example of a product decision: how sure should an AI be before nobody checks its work? Uses 60 made-up survey answers.">
+  <meta name="theme-color" content="#f7f1e8">
+  <link rel="canonical" href="https://portfolio-harsh-thaker.vercel.app/lab/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Harsh Thaker">
+  <meta property="og:title" content="AI Product Decision Lab">
+  <meta property="og:description" content="An interactive example of a product decision: how sure should an AI be before nobody checks its work? Uses 60 made-up survey answers.">
+  <meta property="og:url" content="https://portfolio-harsh-thaker.vercel.app/lab/">
+  <meta property="og:image" content="https://portfolio-harsh-thaker.vercel.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>try{const s=localStorage.getItem('harsh-theme');const t=(s==='dark'||s==='light')?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const r=document.documentElement;r.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#1a1614':'#f7f1e8';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('motion')}catch{}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/interact.css">
+  <link rel="stylesheet" href="/work/work.css">
+  <link rel="stylesheet" href="/lab/lab.css">
+  <script src="/site.js" defer></script>
+  <script src="/lab/lab-model.js" defer></script>
+  <script src="/lab/lab.js" defer></script>
+  <script src="/interact.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="identity" href="/" aria-label="Harsh Thaker, home"><span class="monogram" aria-hidden="true">HT</span></a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="/#work">Case Studies</a><a href="/#projects">More Projects</a><a href="/#experience">Experience</a><a href="/#about">About</a><a href="/Harsh_Thaker_Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a><a class="nav-contact" href="/#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark mode"><svg class="icon moon" aria-hidden="true"><use href="/icons.svg#moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="/icons.svg#sun"/></svg></button>
+        <a class="btn btn-sm btn-pink nav-cta" href="/#contact">Get in Touch</a>
+        <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"/></svg></button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <main id="main" class="case lab" style="--c:var(--butter)">
+    <header class="case-head">
+      <div class="container">
+        <p class="case-crumb"><a href="/#work"><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-left"/></svg>Case studies</a></p>
+        <h1>AI Product Decision Lab</h1>
+        <p class="case-lead">An AI sorts free-text survey answers into groups and gives each one a confidence score. How sure should it be before nobody checks its work?</p>
+        <p class="lab-label"><strong>Illustrative simulation.</strong> The 60 answers, the AI’s suggestions and its scores are all made up. Nothing here is Tailnode data or a result from my work.</p>
+      </div>
+    </header>
+
+    <div class="container lab-main">
+      <noscript><p class="lab-label">The lab needs JavaScript. The assumptions and trade-offs are explained further down.</p></noscript>
+      <section class="lab-app" id="lab-app" aria-labelledby="lab-title" hidden>
+        <h2 id="lab-title">Set the rules</h2>
+        <p class="lab-example">Made-up survey question: <q>Why did you stop buying your last shampoo?</q></p>
+        <form class="lab-controls" id="lab-form">
+          <fieldset class="lab-main-control"><legend class="sr-only">Review threshold</legend>
+            <div class="lab-control"><label for="lab-threshold">Accept without review when confidence is at least <output for="lab-threshold" id="lab-threshold-out">80%</output></label><input type="range" id="lab-threshold" min="50" max="100" step="1" value="80" aria-describedby="lab-threshold-hint"><p id="lab-threshold-hint">Anything below this goes to a person. At 100%, a person checks everything.</p></div>
+            <div class="lab-presets" role="group" aria-label="Starting points"><button class="btn btn-sm" type="button" data-preset="50">Accept All</button><button class="btn btn-sm" type="button" data-preset="80">Start at 80%</button><button class="btn btn-sm" type="button" data-preset="100">Review All</button></div>
+            <label class="lab-check"><input type="checkbox" id="lab-multi"><span><strong>Always review answers with more than one reason</strong>, however confident the AI is</span></label>
+          </fieldset>
+          <fieldset><legend class="sr-only">Assumptions about effort</legend>
+            <div class="lab-control"><label for="lab-review">Time to review one answer <output for="lab-review" id="lab-review-out">20 sec</output></label><input type="range" id="lab-review" min="5" max="60" step="5" value="20" aria-describedby="lab-review-hint"><p id="lab-review-hint">Assumed the same for every answer.</p></div>
+            <div class="lab-control"><label for="lab-fix">Time to fix a mistake found later <output for="lab-fix" id="lab-fix-out">5 min</output></label><input type="range" id="lab-fix" min="1" max="60" step="1" value="5" aria-describedby="lab-fix-hint"><p id="lab-fix-hint">Finding it in a report costs more than catching it early.</p></div>
+          </fieldset>
+        </form>
+
+        <div class="lab-results">
+          <dl class="lab-tiles">
+            <div style="--c:var(--mint)"><dt>Accepted without review</dt><dd data-out="accepted"></dd><dd class="lab-sub" data-out="accepted-sub"></dd></div>
+            <div style="--c:var(--blue)"><dt>Review workload</dt><dd data-out="review"></dd><dd class="lab-sub" data-out="review-sub"></dd></div>
+            <div style="--c:var(--pink)"><dt>Mistakes accepted</dt><dd data-out="missed"></dd><dd class="lab-sub" data-out="missed-sub"></dd></div>
+            <div style="--c:var(--lilac)"><dt>Total effort</dt><dd data-out="total"></dd><dd class="lab-sub" data-out="total-sub"></dd></div>
+          </dl>
+          <div class="lab-reading"><p data-out="summary" role="status"></p><button class="btn btn-sm btn-lilac" type="button" id="lab-best">Go to Lowest Effort</button></div>
+        </div>
+
+        <div class="lab-charts">
+          <figure class="lab-chart"><figcaption><strong>Answers a person has to review</strong><span>Out of 60, at each threshold</span></figcaption><div class="lab-plot" data-chart="review"></div></figure>
+          <figure class="lab-chart"><figcaption><strong>Mistakes accepted without review</strong><span>Out of 60 answers, at each threshold</span></figcaption><div class="lab-plot" data-chart="missed"></div></figure>
+        </div>
+        <details class="artifact"><summary>See the charts as a table</summary><div class="artifact-body"><div class="lab-scroll" tabindex="0" role="region" aria-label="Results at each threshold"><table class="lab-table"><thead><tr><th scope="col">Threshold</th><th scope="col">Accepted</th><th scope="col">To review</th><th scope="col">Mistakes accepted</th><th scope="col">Total effort</th></tr></thead><tbody id="lab-sweep"></tbody></table></div></div></details>
+
+        <h3>Where the mistakes come from</h3>
+        <div class="lab-scroll" tabindex="0" role="region" aria-label="Results by type of answer"><table class="lab-table"><thead><tr><th scope="col">Type of answer</th><th scope="col">Answers</th><th scope="col">Accepted</th><th scope="col">To review</th><th scope="col">Mistakes accepted</th></tr></thead><tbody id="lab-types"></tbody></table></div>
+
+        <h3>The 60 answers</h3>
+        <div class="lab-filter" role="group" aria-label="Show"><button class="btn btn-sm" type="button" data-filter="missed" aria-pressed="true">Mistakes Accepted</button><button class="btn btn-sm" type="button" data-filter="review" aria-pressed="false">To Review</button><button class="btn btn-sm" type="button" data-filter="accepted" aria-pressed="false">Accepted</button><button class="btn btn-sm" type="button" data-filter="all" aria-pressed="false">All</button></div>
+        <div class="lab-scroll lab-list" tabindex="0" role="region" aria-label="Survey answers"><table class="lab-table"><thead><tr><th scope="col">Answer</th><th scope="col">AI’s suggestion</th><th scope="col">Confidence</th><th scope="col">What happens</th></tr></thead><tbody id="lab-rows"></tbody></table></div>
+      </section>
+
+      <section class="case-section" aria-labelledby="trade-title">
+        <h2 id="trade-title">What you’re trading</h2>
+        <ul>
+          <li><strong>A higher threshold</strong> means more checking and fewer mistakes. Much of the checking is spent on suggestions that were already right.</li>
+          <li><strong>A lower threshold</strong> saves review time, but the mistakes it lets through are the ones nobody sees.</li>
+          <li><strong>A rule for risky answers</strong> can beat both. In this example the AI is often confident and wrong when an answer has more than one reason, so sending just those to a person helps more than moving the threshold.</li>
+        </ul>
+        <p>The “lowest effort” setting depends on how much a late mistake costs. If late mistakes are cheap to fix, a lower threshold wins; if they’re expensive, more checking pays off. That cost should be agreed with the people who live with the mistakes.</p>
+      </section>
+
+      <section class="case-section" aria-labelledby="assume-title">
+        <h2 id="assume-title">How it’s calculated</h2>
+        <div class="table-wrap"><table class="case-table"><caption>Every number above comes from these four sums.</caption><thead><tr><th scope="col">Result</th><th scope="col">How it’s worked out</th></tr></thead><tbody>
+            <tr><th scope="row">Accepted without review</th><td data-label="How it’s worked out">Answers with confidence at or above the threshold, leaving out any that a rule sends to a person</td></tr>
+            <tr><th scope="row">Review workload</th><td data-label="How it’s worked out">Answers not accepted × time to review one</td></tr>
+            <tr><th scope="row">Mistakes accepted</th><td data-label="How it’s worked out">Accepted answers where the made-up AI suggestion is wrong</td></tr>
+            <tr><th scope="row">Total effort</th><td data-label="How it’s worked out">Review workload + mistakes accepted × time to fix one later</td></tr>
+          </tbody></table></div>
+        <details class="artifact"><summary>Assumptions, and why real life is harder</summary><div class="artifact-body"><ul>
+            <li>Reviewers fix every mistake they see. Real reviewers miss some, especially when most suggestions are right.</li>
+            <li>Every review takes the same time, and every late mistake costs the same.</li>
+            <li>The system can tell when an answer has more than one reason. In practice that would need its own check.</li>
+            <li>The right answer is known for all 60. A real team would need a set of answers already checked by people.</li>
+            <li>The lowest-effort setting is chosen and scored on the same 60 answers, so it looks better here than it would on new ones.</li>
+            <li>Sixty answers is far too few to set a real threshold.</li>
+          </ul></div></details>
+      </section>
+
+      <section class="case-section" aria-labelledby="real-title">
+        <h2 id="real-title">What comes from my real work</h2>
+        <p>Only the starting point. I worked on a live AI cleaning workflow for survey responses, and I’d judge one the same way: begin with the effort people spend, then measure agreement with human-reviewed decisions, manual corrections and time to finish.</p>
+        <p>The threshold, the scores and the rule for multi-reason answers are inventions for this page. They don’t describe how Tailnode’s workflow makes decisions.</p>
+        <p class="case-link"><a class="text-link" href="/work/ai-survey-cleaning/">Read the AI cleaning case study <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"/></svg></a></p>
+      </section>
+    </div>
+
+    <section class="case-talk" aria-labelledby="talk-title">
+      <div class="container">
+        <h2 id="talk-title">Want to talk through this one?</h2>
+        <div class="contact-actions">
+          <a class="btn btn-blue" href="mailto:harshlthaker18@gmail.com?subject=AI%20Product%20Decision%20Lab">Email Me <svg class="icon" aria-hidden="true"><use href="/icons.svg#mail"/></svg></a>
+          <button class="btn" type="button" data-copy-email>Copy Email <svg class="icon" aria-hidden="true"><use href="/icons.svg#copy"/></svg></button>
+          <a class="btn" href="/Harsh_Thaker_Resume.pdf" target="_blank" rel="noopener">Résumé PDF <svg class="icon" aria-hidden="true"><use href="/icons.svg#file"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-name" href="/"><span class="monogram" aria-hidden="true">HT</span>Harsh Thaker · Survey, data-quality and AI products</a>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/harsh-t-665427222/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://github.com/harshT1818" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="/Harsh_Thaker_Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+        <button type="button" data-copy-email>Copy Email</button>
+      </div>
+      <a class="btn btn-sm btn-pink back-top" href="#main">Back to Top <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-up"/></svg></a>
+    </div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"/></svg><span class="toast-text"></span></div>
+</body>
+</html>

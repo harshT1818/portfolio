@@ -1,15 +1,14 @@
 # Harsh Thaker — Product portfolio
 
-A responsive portfolio showcasing product ownership across survey, auditing, and operations workflows. Built with HTML, CSS, and JavaScript, with no framework or build dependencies.
+A static portfolio built around three case studies: AI survey cleaning, Focused Question View and Kitna. HTML, CSS and JavaScript, with no framework, build step or dependencies.
 
 ## Features
 
-- Light and dark themes with a saved preference
-- Responsive desktop and mobile layouts
-- Compact product overview and detailed work-story dialogs
-- An illustrative survey interaction with answer retention
-- Email, LinkedIn, and GitHub links, plus a copy-email action
-- Planned sections for case studies, writing, and a PM simulator
+- Three case studies, each at its own address under `/work/`
+- A branching survey walkthrough with skip logic, saved answers, per-question timing and validation
+- An AI Product Decision Lab at `/lab/`, using 60 made-up survey answers
+- Ship It, a product management simulator, at `/simulator/`
+- Light and dark themes, reduced-motion support, and keyboard access throughout
 
 ## Local preview
 
@@ -21,7 +20,15 @@ npm run dev
 
 Open **http://127.0.0.1:5173**. Keep the terminal running; refresh the page after edits. Press Ctrl+C to stop. No `npm install` is needed: the preview server uses Node's built-in modules only.
 
-You can also open `dist/index.html` directly or use VS Code's Live Server extension. The local server is recommended for browser features such as copying the email address.
+Use this server rather than opening the HTML files directly: pages link to each other with addresses like `/work/kitna/`, which need a server.
+
+## Checks
+
+```powershell
+npm run check
+```
+
+It takes about a second and checks script syntax, internal links and anchors, duplicate ids, leftover placeholder text, and the rules behind the lab and the survey walkthrough.
 
 ## Deploy to Vercel
 
@@ -47,15 +54,25 @@ Alternatively, run `npx vercel@latest` from the repository root for a preview de
 
 ```text
 dist/
-  index.html    Page content, contact links, and the contact form
-  styles.css    Layout, responsive styles, and theme tokens
-  app.js        Product stories, interactions, and contact form validation
-vercel.json     Static deployment configuration
+  index.html      Home page. Secondary projects and notes are <template>s near the end
+  styles.css      Shared design: tokens, components, home sections
+  site.js         Shared behaviour: theme, menu, toast, reveals, contents list
+  app.js          Home page only: pipeline, dialog, contact form
+  interact.*      Cursor and hover layer. The site works without it
+  icons.svg       Every icon, used as /icons.svg#name
+  work/           Case studies: one folder each, sharing work.css
+    focused-question-view/survey-model.js   Survey questions and rules
+    focused-question-view/walkthrough.js    Draws the walkthrough
+  lab/            Decision Lab: lab-model.js (data and sums), lab.js (interface)
+  simulator/      Ship It
+scripts/          Local server and checks
 ```
 
-Place future images and a resume PDF inside `dist/` and link them from the page. Add verified metrics with their reporting periods and definitions when available. Future projects are labeled as planned until implemented.
+To change a case study, edit its `index.html`. The header and footer are repeated in each page under `work/` and `lab/`, so change them in all four, and in the home page. To add one, copy an existing folder, then add it to the home page and the "Next case study" links.
 
-Google Fonts supplies the display fonts, with system fallbacks. Theme preference is stored in the visitor's browser. Survey responses remain in memory and reset on reload. The site has no backend or analytics.
+Add figures only with their reporting period and what they do and don't show.
+
+Google Fonts supplies the display fonts, with system fallbacks. Theme preference is stored in the visitor's browser. Walkthrough answers and lab settings are never stored or sent. The site has no backend or analytics.
 
 ## Contact form
 
@@ -65,7 +82,7 @@ which focuses the first invalid field. Errors are announced through `aria-descri
 `role="status"` region reports the outcome.
 
 There is no server receiving submissions. By default the form opens the visitor's mail client with
-a pre-filled `mailto:`, which depends on them having one configured. To receive submissions
+a pre-filled `mailto:`, and the form says so before and after. A Copy Message button appears in case no app opens. To receive submissions
 directly, set one constant in `dist/app.js`:
 
 ```js
@@ -73,7 +90,7 @@ const CONTACT_ENDPOINT = 'https://formspree.io/f/xxxxxxx';
 ```
 
 Any endpoint accepting a JSON `POST` of `{name, email, message}` works, such as Formspree,
-Web3Forms, or a serverless function. Nothing else changes: the submit button disables while the
+Web3Forms, or a serverless function. The form's wording switches to a normal send by itself. The submit button disables while the
 request is in flight, success clears the form, and a failure keeps what the visitor typed and
 points them at the email address.
 

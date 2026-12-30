@@ -122,7 +122,7 @@
   });
 
   /* Whole cards act on their main button, so the arrow cursor never promises a click that does nothing. */
-  const primaryOf = host => host.matches('.feature-media') ? host.closest('.feature')?.querySelector('[data-doc]') : host.querySelector('[data-story], [data-doc]');
+  const primaryOf = host => (host.matches('.feature-media') ? host.closest('.feature') : host)?.querySelector('[data-primary], [data-doc]');
   document.querySelectorAll('.card, .note-card, .feature-media').forEach(host => { if (primaryOf(host) || host.matches('a[href]')) host.dataset.cursor = 'arrow'; });
   document.addEventListener('click', e => {
     const host = e.target.closest?.('[data-cursor="arrow"]');
@@ -140,7 +140,7 @@
   const cursor = document.createElement('div');
   cursor.className = 'cur';
   cursor.setAttribute('aria-hidden', 'true');
-  cursor.innerHTML = '<canvas class="cur-trail"></canvas><div class="cur-head"><span class="cur-disc"></span><svg class="icon cur-ico"><use href="#external"/></svg></div>';
+  cursor.innerHTML = '<canvas class="cur-trail"></canvas><div class="cur-head"><span class="cur-disc"></span><svg class="icon cur-ico"><use href="/icons.svg#external"/></svg></div>';
   document.body.append(cursor);
   root.classList.add('cursor-on');
   const head = cursor.querySelector('.cur-head');

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Focused Question View — Harsh Thaker</title>
+  <meta name="description" content="How I specified and developed a one-question-at-a-time view for phone surveys, with a working walkthrough of skip logic, saved answers and validation.">
+  <meta name="theme-color" content="#f7f1e8">
+  <link rel="canonical" href="https://portfolio-harsh-thaker.vercel.app/work/focused-question-view/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Harsh Thaker">
+  <meta property="og:title" content="Focused Question View">
+  <meta property="og:description" content="How I specified and developed a one-question-at-a-time view for phone surveys, with a working walkthrough of skip logic, saved answers and validation.">
+  <meta property="og:url" content="https://portfolio-harsh-thaker.vercel.app/work/focused-question-view/">
+  <meta property="og:image" content="https://portfolio-harsh-thaker.vercel.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>try{const s=localStorage.getItem('harsh-theme');const t=(s==='dark'||s==='light')?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const r=document.documentElement;r.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#1a1614':'#f7f1e8';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('motion')}catch{}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/interact.css">
+  <link rel="stylesheet" href="/work/work.css">
+  <script src="/site.js" defer></script>
+  <script src="/work/focused-question-view/survey-model.js" defer></script>
+  <script src="/work/focused-question-view/walkthrough.js" defer></script>
+  <script src="/interact.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="identity" href="/" aria-label="Harsh Thaker, home"><span class="monogram" aria-hidden="true">HT</span></a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="/#work">Case Studies</a><a href="/#projects">More Projects</a><a href="/#experience">Experience</a><a href="/#about">About</a><a href="/Harsh_Thaker_Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a><a class="nav-contact" href="/#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark mode"><svg class="icon moon" aria-hidden="true"><use href="/icons.svg#moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="/icons.svg#sun"/></svg></button>
+        <a class="btn btn-sm btn-pink nav-cta" href="/#contact">Get in Touch</a>
+        <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"/></svg></button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <main id="main" class="case" style="--c:var(--blue)">
+    <header class="case-head">
+      <div class="container case-head-grid">
+        <div>
+          <p class="case-crumb"><a href="/#work"><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-left"/></svg>All case studies</a><span>2 of 3</span></p>
+          <h1>Focused Question View</h1>
+          <p class="case-lead">A survey screen for phone interviews that shows one question at a time, so the time spent on each question can be recorded properly.</p>
+          <dl class="case-facts"><div><dt>My role</dt><dd>Requirements, UX flows, development, QA, UAT, release</dd></div><div><dt>Status</dt><dd>Released at Tailnode</dd></div><div><dt>Built with</dt><dd>React, JavaScript, CSS</dd></div></dl>
+        </div>
+      </div>
+    </header>
+
+    <div class="container case-layout">
+      <nav class="story-toc case-toc" aria-label="On this page"><p class="toc-label">On this page</p><ol data-page-toc><li><a href="#problem">Problem</a></li><li><a href="#users">Users</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#alternatives">Alternatives</a></li><li><a href="#decision">Decision</a></li><li><a href="#walkthrough">Try it</a></li><li><a href="#contribution">My contribution</a></li><li><a href="#outcome">Outcome</a></li><li><a href="#limits">Limitations</a></li><li><a href="#learning">Learning</a></li></ol></nav>
+      <div class="case-body">
+        <section class="case-brief" aria-labelledby="brief-title">
+          <h2 id="brief-title">In short</h2>
+          <dl class="brief"><div><dt>Problem</dt><dd>Phone surveys needed accurate timing for each question.</dd></div><div><dt>Decision</dt><dd>Keep one question active at a time, and define what happens on revisits, skips and errors.</dd></div><div><dt>Outcome</dt><dd>Released, with timing recorded per question across revisits.</dd></div><div><dt>Not proven</dt><dd>How much timing accuracy improved. I don’t have a before-and-after figure to publish.</dd></div></dl>
+        </section>
+
+        <section class="case-section" id="problem" aria-labelledby="problem-title">
+          <h2 id="problem-title">Problem</h2>
+          <p>The goal was accurate timing for each question in a phone survey (known as CATI, for computer-assisted telephone interviewing). If several questions share a screen, there’s no reliable way to say which one the time belongs to.</p>
+          <p>Showing one question at a time solves that, but it affects everything around it. The survey still has to handle conditional questions, going back, missing answers and different devices.</p>
+        </section>
+
+        <section class="case-section" id="users" aria-labelledby="users-title">
+          <h2 id="users-title">Users</h2>
+          <p>The main users are interviewers, who read questions aloud and record answers during a call. They need to move forwards and back without losing anything.</p>
+          <p>The people who use question timings afterwards are the second group. They need each number to mean one thing.</p>
+        </section>
+
+        <section class="case-section" id="evidence" aria-labelledby="evidence-title">
+          <h2 id="evidence-title">Evidence</h2>
+          <div class="table-wrap"><table class="case-table"><caption>What I can show, and how far it goes</caption><thead><tr><th scope="col">Evidence</th><th scope="col">What it shows</th><th scope="col">What it doesn’t show</th></tr></thead><tbody>
+            <tr><th scope="row">The feature was developed, tested and released</th><td data-label="What it shows">The behaviour on this page was built, not only designed</td><td data-label="What it doesn’t show">How interviewers rated it</td></tr>
+            <tr><th scope="row">Time is recorded per question, including revisits</th><td data-label="What it shows">The original requirement is covered</td><td data-label="What it doesn’t show">How far accuracy improved</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section class="case-section" id="alternatives" aria-labelledby="alternatives-title">
+          <h2 id="alternatives-title">Alternatives</h2>
+          <p>Each choice below had an obvious opposite. The reasoning about the other option was written for this page; it isn’t a record of a formal review.</p>
+          <div class="table-wrap"><table class="case-table"><caption>The choices and what they trade away</caption><thead><tr><th scope="col">Choice made</th><th scope="col">The other option</th><th scope="col">Trade-off</th></tr></thead><tbody>
+            <tr><th scope="row">One active question, plus a navigation panel</th><td data-label="The other option">Several questions on a screen</td><td data-label="Trade-off">Easier to scan, but time can’t be tied to one question</td></tr>
+            <tr><th scope="row">Keep the answer on a revisit, and add the extra time</th><td data-label="The other option">Start the question again</td><td data-label="Trade-off">Simpler to build, but loses work and earlier time</td></tr>
+            <tr><th scope="row">Hidden questions can’t be reached</th><td data-label="The other option">Let the panel open any question</td><td data-label="Trade-off">More freedom, but it can collect answers that shouldn’t exist</td></tr>
+            <tr><th scope="row">Check required answers on final submission</th><td data-label="The other option">Block Next until there’s an answer</td><td data-label="Trade-off">Finds gaps sooner, but interrupts the interviewer mid-call</td></tr>
+            <tr><th scope="row">Feature flag and backward compatibility</th><td data-label="The other option">Switch every survey at once</td><td data-label="Trade-off">Less to maintain, but riskier for surveys already running</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section class="case-section" id="decision" aria-labelledby="decision-title">
+          <h2 id="decision-title">Decision</h2>
+          <p>I made the single question the unit for everything: navigation, saved answers, validation and timing. That gave every edge case one place to be defined.</p>
+          <details class="artifact"><summary>Expected behaviour, case by case</summary><div class="artifact-body"><div class="table-wrap"><table class="case-table"><caption>Written for this page from the feature’s behaviour. Not a copy of the internal requirements.</caption><thead><tr><th scope="col">When</th><th scope="col">The survey should</th></tr></thead><tbody>
+            <tr><th scope="row">A question opens</th><td data-label="The survey should">Show only that question and count time against it</td></tr>
+            <tr><th scope="row">Someone goes back</th><td data-label="The survey should">Show the saved answer and add to the time already recorded</td></tr>
+            <tr><th scope="row">Skip logic hides a question</th><td data-label="The survey should">Leave it out, with no way to reach it from the panel</td></tr>
+            <tr><th scope="row">A required answer is missing at submission</th><td data-label="The survey should">Stop, and move focus to the first question that needs attention</td></tr>
+            <tr><th scope="row">A question is longer than the screen</th><td data-label="The survey should">Let it scroll</td></tr>
+            <tr><th scope="row">Someone uses a keyboard or a phone</th><td data-label="The survey should">Support keyboard navigation and swipe</td></tr>
+            <tr><th scope="row">An older survey is open</th><td data-label="The survey should">Keep working, through backward compatibility and feature flags</td></tr>
+          </tbody></table></div></div></details>
+        </section>
+
+        <section class="case-section" id="walkthrough" aria-labelledby="walkthrough-title">
+          <h2 id="walkthrough-title">Try it</h2>
+          <p>This is a small working version of the behaviour, built for this page with a made-up survey. Answer a few questions, then go back and change your mind.</p>
+          <div class="wt" id="walkthrough-app" hidden>
+            <ul class="wt-tasks" aria-label="Things to try">
+              <li data-task="branch">Pick “Bus”, answer the next question, then go back and change Q1</li>
+              <li data-task="return">Return to a question you’ve already answered</li>
+              <li data-task="validate">Skip a required question and try to submit</li>
+            </ul>
+            <div class="wt-grid">
+              <div class="wt-screen">
+                <ol class="wt-steps" data-steps aria-label="Survey questions"></ol>
+                <div data-question></div>
+              </div>
+              <div class="wt-state">
+                <h3>What the survey knows</h3>
+                <p class="wt-message" data-message role="status">Q1 is open. Its timer starts when you do.</p>
+                <table><thead><tr><th scope="col">Question</th><th scope="col">Path</th><th scope="col">Answer</th><th scope="col">Time</th></tr></thead><tbody data-rows></tbody></table>
+              </div>
+            </div>
+          </div>
+          <noscript><p>The walkthrough needs JavaScript. The behaviour it shows is listed in the table under Decision.</p></noscript>
+          <details class="artifact"><summary>How this version differs from the real feature</summary><div class="artifact-body"><ul>
+            <li>It’s a separate build with made-up questions. No Tailnode code, screens or survey data are used.</li>
+            <li>Skipped questions stay in the numbered row, crossed out, so you can see the logic working.</li>
+            <li>Keeping a skipped question’s answer without sending it is a choice I made for this example.</li>
+            <li>Swipe, long-question scrolling and feature flags aren’t included.</li>
+          </ul></div></details>
+        </section>
+
+        <section class="case-section" id="contribution" aria-labelledby="contribution-title">
+          <h2 id="contribution-title">My contribution</h2>
+          <p>I defined the requirements and UX flows, then developed the feature in React, JavaScript and CSS: the one-question flow, its navigation and its timing. I took it through edge cases and owned QA, UAT and release.</p>
+        </section>
+
+        <section class="case-section" id="outcome" aria-labelledby="outcome-title">
+          <h2 id="outcome-title">Outcome</h2>
+          <p>The feature was released. It connects one-question navigation with timing for each question, and has defined behaviour for revisits, hidden questions and submission errors.</p>
+        </section>
+
+        <section class="case-section" id="limits" aria-labelledby="limits-title">
+          <h2 id="limits-title">Limitations</h2>
+          <ul>
+            <li>I have no before-and-after figure for timing accuracy.</li>
+            <li>I have no published feedback from interviewers, so I can’t say how it felt to use on a live call.</li>
+          </ul>
+          <details class="artifact"><summary>How I’d measure whether it works</summary><div class="artifact-body"><dl class="measure"><div><dt>Main measure</dt><dd>Share of questions with a recorded time, and how accurate those times are.</dd></div><div><dt>Must not get worse</dt><dd>Survey completion, navigation errors and interviewer feedback.</dd></div></dl><p>These are measures I’d use. They aren’t results.</p></div></details>
+        </section>
+
+        <section class="case-section" id="learning" aria-labelledby="learning-title">
+          <h2 id="learning-title">Learning</h2>
+          <p>“Show one question at a time” sounds like a layout change. In practice it meant defining revisits, hidden questions, timing and errors together. Requirements are useful when the failure paths are as clear as the main one.</p>
+          <p class="case-question"><strong>The question I keep</strong>Can the team identify the expected behaviour and its failure paths in one reading?</p>
+        </section>
+
+        <a class="case-next" href="/work/kitna/"><span>Next case study</span><strong>Kitna <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"/></svg></strong></a>
+      </div>
+    </div>
+
+    <section class="case-talk" aria-labelledby="talk-title">
+      <div class="container">
+        <h2 id="talk-title">Want to talk through this one?</h2>
+        <div class="contact-actions">
+          <a class="btn btn-blue" href="mailto:harshlthaker18@gmail.com?subject=Focused%20Question%20View">Email Me <svg class="icon" aria-hidden="true"><use href="/icons.svg#mail"/></svg></a>
+          <button class="btn" type="button" data-copy-email>Copy Email <svg class="icon" aria-hidden="true"><use href="/icons.svg#copy"/></svg></button>
+          <a class="btn" href="/Harsh_Thaker_Resume.pdf" target="_blank" rel="noopener">Résumé PDF <svg class="icon" aria-hidden="true"><use href="/icons.svg#file"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-name" href="/"><span class="monogram" aria-hidden="true">HT</span>Harsh Thaker · Survey, data-quality and AI products</a>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/harsh-t-665427222/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://github.com/harshT1818" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="/Harsh_Thaker_Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+        <button type="button" data-copy-email>Copy Email</button>
+      </div>
+      <a class="btn btn-sm btn-pink back-top" href="#main">Back to Top <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-up"/></svg></a>
+    </div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"/></svg><span class="toast-text"></span></div>
+</body>
+</html>

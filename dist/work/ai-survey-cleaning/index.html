@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI survey cleaning — Harsh Thaker</title>
+  <meta name="description" content="How I took AI survey-response cleaning at Tailnode from requirements to adoption, what the evidence shows, and what it doesn’t.">
+  <meta name="theme-color" content="#f7f1e8">
+  <link rel="canonical" href="https://portfolio-harsh-thaker.vercel.app/work/ai-survey-cleaning/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Harsh Thaker">
+  <meta property="og:title" content="AI survey cleaning">
+  <meta property="og:description" content="How I took AI survey-response cleaning at Tailnode from requirements to adoption, what the evidence shows, and what it doesn’t.">
+  <meta property="og:url" content="https://portfolio-harsh-thaker.vercel.app/work/ai-survey-cleaning/">
+  <meta property="og:image" content="https://portfolio-harsh-thaker.vercel.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>try{const s=localStorage.getItem('harsh-theme');const t=(s==='dark'||s==='light')?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const r=document.documentElement;r.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#1a1614':'#f7f1e8';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('motion')}catch{}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/interact.css">
+  <link rel="stylesheet" href="/work/work.css">
+  <script src="/site.js" defer></script>
+  <script src="/interact.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="identity" href="/" aria-label="Harsh Thaker, home"><span class="monogram" aria-hidden="true">HT</span></a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="/#work">Case Studies</a><a href="/#projects">More Projects</a><a href="/#experience">Experience</a><a href="/#about">About</a><a href="/Harsh_Thaker_Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a><a class="nav-contact" href="/#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark mode"><svg class="icon moon" aria-hidden="true"><use href="/icons.svg#moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="/icons.svg#sun"/></svg></button>
+        <a class="btn btn-sm btn-pink nav-cta" href="/#contact">Get in Touch</a>
+        <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"/></svg></button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <main id="main" class="case" style="--c:var(--lilac)">
+    <header class="case-head">
+      <div class="container case-head-grid">
+        <div>
+          <p class="case-crumb"><a href="/#work"><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-left"/></svg>All case studies</a><span>1 of 3</span></p>
+          <h1>AI survey cleaning</h1>
+          <p class="case-lead">A live, adopted AI workflow at Tailnode that cleans survey responses, including “other” answers and open-ended text.</p>
+          <dl class="case-facts"><div><dt>My role</dt><dd>Requirements, wireframes, QA, adoption</dd></div><div><dt>Status</dt><dd>Live and adopted</dd></div><div><dt>Volume</dt><dd>66,992 groups, 1–28 Sep 2026</dd></div></dl>
+        </div>
+      </div>
+    </header>
+
+    <div class="container case-layout">
+      <nav class="story-toc case-toc" aria-label="On this page"><p class="toc-label">On this page</p><ol data-page-toc><li><a href="#problem">Problem</a></li><li><a href="#users">Users</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#alternatives">Alternatives</a></li><li><a href="#decision">Decision</a></li><li><a href="#contribution">My contribution</a></li><li><a href="#outcome">Outcome</a></li><li><a href="#limits">Limitations</a></li><li><a href="#learning">Learning</a></li></ol></nav>
+      <div class="case-body">
+        <section class="case-brief" aria-labelledby="brief-title">
+          <h2 id="brief-title">In short</h2>
+          <dl class="brief"><div><dt>Problem</dt><dd>Free-text survey answers take effort to clean before anyone can report on them.</dd></div><div><dt>Decision</dt><dd>Start from that effort, not from the AI. Keep working on the product after launch.</dd></div><div><dt>Outcome</dt><dd>The workflow is live, adopted and used at volume.</dd></div><div><dt>Not proven</dt><dd>How accurate it is, and how much time it saves. I have no figures I can publish for either.</dd></div></dl>
+        </section>
+
+        <section class="case-section" id="problem" aria-labelledby="problem-title">
+          <h2 id="problem-title">Problem</h2>
+          <p>Not every survey answer fits a fixed list. People choose “other” and type something, or answer an open question in their own words. That text has to be cleaned before it’s useful in a report.</p>
+          <p>Cleaning it takes effort, and that effort is the real problem. AI is one possible way to reduce it. Having AI in the product doesn’t create value by itself.</p>
+        </section>
+
+        <section class="case-section" id="users" aria-labelledby="users-title">
+          <h2 id="users-title">Users</h2>
+          <p>The first users are the people who clean and check survey samples. In September 2026 the Operations Management System, where survey data is validated, cleaned and reported, averaged 32.4 users a day. That counts everyone using the system, not only people cleaning responses.</p>
+          <p>The other people affected never see this screen. They read the final report and have to trust what’s in it.</p>
+        </section>
+
+        <section class="case-section" id="evidence" aria-labelledby="evidence-title">
+          <h2 id="evidence-title">Evidence</h2>
+          <div class="table-wrap"><table class="case-table"><caption>What I can show, and how far it goes</caption><thead><tr><th scope="col">Evidence</th><th scope="col">What it shows</th><th scope="col">What it doesn’t show</th></tr></thead><tbody>
+            <tr><th scope="row">66,992 groups processed, 1–28 September 2026</th><td data-label="What it shows">The workflow handles real volume</td><td data-label="What it doesn’t show">Accuracy, time saved, or how many samples were involved</td></tr>
+            <tr><th scope="row">Live and adopted, with changes made after launch</th><td data-label="What it shows">Work carried on once people were using it</td><td data-label="What it doesn’t show">How satisfied those people are</td></tr>
+          </tbody></table></div>
+          <details class="artifact"><summary>How the 66,992 figure is counted</summary><div class="artifact-body"><p>It comes from supplied operational reporting for 1–28 September 2026. It counts groups processed by the live workflow, which covers survey samples including “other” cases and subjective responses.</p>
+          <p>A group is not an individual sample. The figure describes the whole workflow’s volume, so it isn’t a measure of my personal output.</p></div></details>
+        </section>
+
+        <section class="case-section" id="alternatives" aria-labelledby="alternatives-title">
+          <h2 id="alternatives-title">Alternatives</h2>
+          <p>These are the main ways to handle this kind of text. I wrote the comparison for this page; it isn’t a record of the options discussed at Tailnode.</p>
+          <div class="table-wrap"><table class="case-table"><caption>Ways to clean free-text answers</caption><thead><tr><th scope="col">Approach</th><th scope="col">Good at</th><th scope="col">Weak at</th></tr></thead><tbody>
+            <tr><th scope="row">A person cleans everything</th><td data-label="Good at">Judgement on unclear answers</td><td data-label="Weak at">The work grows with every response</td></tr>
+            <tr><th scope="row">Fixed keyword rules</th><td data-label="Good at">Predictable and easy to test</td><td data-label="Weak at">Spelling, mixed languages and new wording</td></tr>
+            <tr><th scope="row">AI suggests, a person checks</th><td data-label="Good at">Varied wording, with a chance to catch mistakes</td><td data-label="Weak at">Someone still has to do the checking</td></tr>
+            <tr><th scope="row">AI decides alone</th><td data-label="Good at">The least manual work</td><td data-label="Weak at">Mistakes reach the report unnoticed</td></tr>
+          </tbody></table></div>
+          <p class="case-link"><a class="text-link" href="/lab/">Compare the last two in the Decision Lab <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"/></svg></a></p>
+        </section>
+
+        <section class="case-section" id="decision" aria-labelledby="decision-title">
+          <h2 id="decision-title">Decision</h2>
+          <p>I ran this as a product with a life after launch. The order mattered: agree what the workflow had to do, show it as wireframes, test it, then help people adopt it and keep adjusting.</p>
+          <ol class="flow flow-wide flow-5" data-flow aria-label="How the work ran"><li><span class="flow-n">01</span><strong>Requirements</strong><span>What the workflow must do</span></li><li><span class="flow-n">02</span><strong>Wireframes</strong><span>How people would use it</span></li><li><span class="flow-n">03</span><strong>QA</strong><span>Checked before relying on it</span></li><li><span class="flow-n">04</span><strong>Adoption</strong><span>Helping people use it</span></li><li class="flow-out"><span class="flow-n">05</span><strong>Improve</strong><span>As project needs changed</span></li></ol>
+        </section>
+
+        <section class="case-section" id="contribution" aria-labelledby="contribution-title">
+          <h2 id="contribution-title">My contribution</h2>
+          <p>I owned the product side of this work:</p>
+          <ul>
+            <li>The requirements documentation for the cleaning workflow.</li>
+            <li>UI and UX wireframes based on those requirements.</li>
+            <li>QA for the workflow.</li>
+            <li>Adoption of the live feature.</li>
+            <li>Regular improvements after adoption, as project requirements changed.</li>
+          </ul>
+          <p>I’m not claiming to have built or trained the AI model.</p>
+        </section>
+
+        <section class="case-section" id="outcome" aria-labelledby="outcome-title">
+          <h2 id="outcome-title">Outcome</h2>
+          <p>The feature is live and adopted for survey samples, and product work on it continues. It processed 66,992 groups between 1 and 28 September 2026.</p>
+        </section>
+
+        <section class="case-section" id="limits" aria-labelledby="limits-title">
+          <h2 id="limits-title">Limitations</h2>
+          <ul>
+            <li>I have no accuracy figure to publish, so I don’t claim the cleaning is better than manual work.</li>
+            <li>I have no time-saved figure either. High volume and saved effort are different things.</li>
+            <li>The volume belongs to the product and the team behind it. It isn’t the effect of any single change I made.</li>
+          </ul>
+          <details class="artifact"><summary>How I’d measure whether it works</summary><div class="artifact-body"><dl class="measure"><div><dt>Cleaning quality</dt><dd>Agreement with human-reviewed decisions on a fixed evaluation set.</dd></div><div><dt>Efficiency</dt><dd>Time needed to complete cleaning, and how many suggestions people correct by hand.</dd></div><div><dt>Adoption</dt><dd>Whether people come back to it on the next project.</dd></div></dl><p>These are measures I’d use. They aren’t results.</p></div></details>
+        </section>
+
+        <section class="case-section" id="learning" aria-labelledby="learning-title">
+          <h2 id="learning-title">Learning</h2>
+          <p>The feature is only part of the product. After delivery came changing project requirements and more product work, so adoption needs a plan of its own.</p>
+          <p class="case-question"><strong>The question I keep</strong>What is the smallest workflow that can demonstrate value, and what will help people keep using it?</p>
+        </section>
+
+        <a class="case-next" href="/work/focused-question-view/"><span>Next case study</span><strong>Focused Question View <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"/></svg></strong></a>
+      </div>
+    </div>
+
+    <section class="case-talk" aria-labelledby="talk-title">
+      <div class="container">
+        <h2 id="talk-title">Want to talk through this one?</h2>
+        <div class="contact-actions">
+          <a class="btn btn-blue" href="mailto:harshlthaker18@gmail.com?subject=AI%20survey%20cleaning">Email Me <svg class="icon" aria-hidden="true"><use href="/icons.svg#mail"/></svg></a>
+          <button class="btn" type="button" data-copy-email>Copy Email <svg class="icon" aria-hidden="true"><use href="/icons.svg#copy"/></svg></button>
+          <a class="btn" href="/Harsh_Thaker_Resume.pdf" target="_blank" rel="noopener">Résumé PDF <svg class="icon" aria-hidden="true"><use href="/icons.svg#file"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-name" href="/"><span class="monogram" aria-hidden="true">HT</span>Harsh Thaker · Survey, data-quality and AI products</a>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/harsh-t-665427222/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://github.com/harshT1818" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="/Harsh_Thaker_Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+        <button type="button" data-copy-email>Copy Email</button>
+      </div>
+      <a class="btn btn-sm btn-pink back-top" href="#main">Back to Top <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-up"/></svg></a>
+    </div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"/></svg><span class="toast-text"></span></div>
+</body>
+</html>

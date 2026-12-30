@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kitna — Harsh Thaker</title>
+  <meta name="description" content="Kitna is a money tracker for Indian households that shows what’s safe to spend. The product decisions, the evidence and the limits.">
+  <meta name="theme-color" content="#f7f1e8">
+  <link rel="canonical" href="https://portfolio-harsh-thaker.vercel.app/work/kitna/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Harsh Thaker">
+  <meta property="og:title" content="Kitna">
+  <meta property="og:description" content="Kitna is a money tracker for Indian households that shows what’s safe to spend. The product decisions, the evidence and the limits.">
+  <meta property="og:url" content="https://portfolio-harsh-thaker.vercel.app/work/kitna/">
+  <meta property="og:image" content="https://portfolio-harsh-thaker.vercel.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>try{const s=localStorage.getItem('harsh-theme');const t=(s==='dark'||s==='light')?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const r=document.documentElement;r.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#1a1614':'#f7f1e8';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('motion')}catch{}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/interact.css">
+  <link rel="stylesheet" href="/work/work.css">
+  <script src="/site.js" defer></script>
+  <script src="/interact.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="identity" href="/" aria-label="Harsh Thaker, home"><span class="monogram" aria-hidden="true">HT</span></a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="/#work">Case Studies</a><a href="/#projects">More Projects</a><a href="/#experience">Experience</a><a href="/#about">About</a><a href="/Harsh_Thaker_Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a><a class="nav-contact" href="/#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark mode"><svg class="icon moon" aria-hidden="true"><use href="/icons.svg#moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="/icons.svg#sun"/></svg></button>
+        <a class="btn btn-sm btn-pink nav-cta" href="/#contact">Get in Touch</a>
+        <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"/></svg></button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <main id="main" class="case" style="--c:var(--mint)">
+    <header class="case-head">
+      <div class="container case-head-grid has-media">
+        <div>
+          <p class="case-crumb"><a href="/#work"><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-left"/></svg>All case studies</a><span>3 of 3</span></p>
+          <h1>Kitna</h1>
+          <p class="case-lead">A money tracker for Indian households that answers one question: how much is safe to spend? Kitna is Hindi for “how much”.</p>
+          <dl class="case-facts"><div><dt>My role</dt><dd>Product owner and builder</dd></div><div><dt>Status</dt><dd>Live, in daily use</dd></div><div><dt>Built with</dt><dd>Next.js, TypeScript, Supabase, Claude Code</dd></div></dl>
+        </div>
+        <div class="feature-media media-phone case-shot" style="--c2:var(--butter)"><div class="frame"><div class="frame-inner"><img src="/assets/projects/kitna-search-masked.png" alt="Kitna search screen on a phone, with figures hidden by privacy mode" width="856" height="1904"></div></div><p class="media-caption">Privacy mode hides every figure.</p></div>
+      </div>
+    </header>
+
+    <div class="container case-layout">
+      <nav class="story-toc case-toc" aria-label="On this page"><p class="toc-label">On this page</p><ol data-page-toc><li><a href="#problem">Problem</a></li><li><a href="#users">Users</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#alternatives">Alternatives</a></li><li><a href="#decision">Decision</a></li><li><a href="#contribution">My contribution</a></li><li><a href="#outcome">Outcome</a></li><li><a href="#limits">Limitations</a></li><li><a href="#learning">Learning</a></li></ol></nav>
+      <div class="case-body">
+        <section class="case-brief" aria-labelledby="brief-title">
+          <h2 id="brief-title">In short</h2>
+          <dl class="brief"><div><dt>Problem</dt><dd>A bank balance includes money that’s already promised to rent, EMIs and other people.</dd></div><div><dt>Decision</dt><dd>Lead with “safe to spend”, and keep every money rule simple enough to test.</dd></div><div><dt>Outcome</dt><dd>Live and in daily use, with family on their own accounts by invite.</dd></div><div><dt>Not proven</dt><dd>Whether it works for people I don’t know. I don’t publish usage figures.</dd></div></dl>
+        </section>
+
+        <section class="case-section" id="problem" aria-labelledby="problem-title">
+          <h2 id="problem-title">Problem</h2>
+          <p>An Indian salaried household gets its salary, then loses a set of commitments before anything else: rent, SIPs, EMIs and money sent home. It splits bills with friends over UPI, and spends cash that leaves no trace.</p>
+          <p>The bank balance ignores all of that. The useful number is what’s left once everything already spoken for is taken out.</p>
+        </section>
+
+        <section class="case-section" id="users" aria-labelledby="users-title">
+          <h2 id="users-title">Users</h2>
+          <p>I was the first user; Kitna started as a single-user app for me. It now supports family members on their own accounts, by invite.</p>
+          <p>It’s designed for salaried households with fixed commitments, shared bills and some cash spending.</p>
+        </section>
+
+        <section class="case-section" id="evidence" aria-labelledby="evidence-title">
+          <h2 id="evidence-title">Evidence</h2>
+          <div class="table-wrap"><table class="case-table"><caption>What I can show, and how far it goes</caption><thead><tr><th scope="col">Evidence</th><th scope="col">What it shows</th><th scope="col">What it doesn’t show</th></tr></thead><tbody>
+            <tr><th scope="row">Live and in daily use</th><td data-label="What it shows">It’s useful enough to keep using</td><td data-label="What it doesn’t show">Demand beyond a small invited group</td></tr>
+            <tr><th scope="row">561 automated tests</th><td data-label="What it shows">The money rules do what I specified</td><td data-label="What it doesn’t show">That those rules suit every household</td></tr>
+            <tr><th scope="row">24 database migrations, each checked before release</th><td data-label="What it shows">Changes are tested against a real database first</td><td data-label="What it doesn’t show">Anything about user value</td></tr>
+          </tbody></table></div>
+          <p>The counts come from the repository, which is private because it holds real financial data.</p>
+        </section>
+
+        <section class="case-section" id="alternatives" aria-labelledby="alternatives-title">
+          <h2 id="alternatives-title">Alternatives</h2>
+          <div class="table-wrap"><table class="case-table"><caption>The choices and what they trade away</caption><thead><tr><th scope="col">Choice made</th><th scope="col">The other option</th><th scope="col">Why</th></tr></thead><tbody>
+            <tr><th scope="row">Show what’s safe to spend</th><td data-label="The other option">Budgets by category or envelope</td><td data-label="Why">Commitments come first here, so a budget set in advance starts from the wrong place</td></tr>
+            <tr><th scope="row">Voice entry with fixed rules</th><td data-label="The other option">An AI model</td><td data-label="Why">For entering money, predictable beats occasionally cleverer and occasionally wrong</td></tr>
+            <tr><th scope="row">Explain a mismatch</th><td data-label="The other option">Show only the size of it</td><td data-label="Why">“You’re ₹32,161 out” names a problem without saying where to look</td></tr>
+            <tr><th scope="row">Save the privacy setting where the server can read it</th><td data-label="The other option">Save it only in the browser</td><td data-label="Why">Otherwise real figures would flash up before being hidden</td></tr>
+            <tr><th scope="row">Stay quiet on days already logged</th><td data-label="The other option">Remind people every night</td><td data-label="Why">Needless reminders get notifications switched off</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section class="case-section" id="decision" aria-labelledby="decision-title">
+          <h2 id="decision-title">Decision</h2>
+          <p>The product decision was the headline number: bank balance, minus every commitment and every split still owed.</p>
+          <p>The technical decision that protects it: any code that decides a number is kept apart from the code that fetches data. A wrong figure then has one place to be fixed, and every rule can be tested alone.</p>
+          <ol class="flow flow-wide flow-5" data-flow aria-label="How Kitna reaches its answer"><li><span class="flow-n">01</span><strong>Capture</strong><span>Voice or tap</span></li><li><span class="flow-n">02</span><strong>Reserve</strong><span>Rent, SIPs, EMIs, splits</span></li><li><span class="flow-n">03</span><strong>Compute</strong><span>Tested money rules</span></li><li><span class="flow-n">04</span><strong>Answer</strong><span>Safe to spend</span></li><li class="flow-out"><span class="flow-n">05</span><strong>Reconcile</strong><span>Bank against ledger</span></li></ol>
+          <details class="artifact"><summary>How a mismatch with the bank is explained</summary><div class="artifact-body"><p>You record your bank balance now and then. Kitna compares the change between two readings with what the ledger says should have happened, then sorts the difference into one of four results.</p><ul>
+            <li>It agrees.</li>
+            <li>A payment hadn’t settled yet.</li>
+            <li>It’s everyday cash.</li>
+            <li>It’s unexplained, and worth a look.</li>
+          </ul></div></details>
+          <details class="artifact"><summary>How the code protects the numbers</summary><div class="artifact-body"><ul>
+            <li>Money rules are pure functions that can’t reach the database, so 561 tests run with no test server.</li>
+            <li>Amounts are stored as whole paise, never as decimals.</li>
+            <li>Access rules live in the database, so a faulty query can’t show someone another person’s ledger.</li>
+            <li>Each migration runs against a throwaway Postgres before release.</li>
+            <li>Backups are restored into a throwaway database to prove they work.</li>
+          </ul></div></details>
+          <details class="artifact"><summary>Smaller privacy choices</summary><div class="artifact-body"><ul>
+            <li>Hidden figures keep their width, so the layout doesn’t shift and draw attention.</li>
+            <li>Reminders don’t name an amount by default, because a notification can show on a locked screen.</li>
+            <li>Error reports are set to send no cookies, request contents or user identity.</li>
+          </ul></div></details>
+        </section>
+
+        <section class="case-section" id="contribution" aria-labelledby="contribution-title">
+          <h2 id="contribution-title">My contribution</h2>
+          <p>I decide which problem to solve, every money rule, the data model, the split described above and the tests that check each rule. Claude Code writes much of the implementation.</p>
+        </section>
+
+        <section class="case-section" id="outcome" aria-labelledby="outcome-title">
+          <h2 id="outcome-title">Outcome</h2>
+          <p>Kitna is live and in daily use. It went from an app for one person to separate accounts for invited family members.</p>
+        </section>
+
+        <section class="case-section" id="limits" aria-labelledby="limits-title">
+          <h2 id="limits-title">Limitations</h2>
+          <ul>
+            <li>It’s used by a small invited group, so it says little about wider demand.</li>
+            <li>I have no usage, retention or savings figures to publish.</li>
+            <li>The code is private, so you can’t check the test count yourself. I’m happy to walk through it on a call.</li>
+          </ul>
+        </section>
+
+        <section class="case-section" id="learning" aria-labelledby="learning-title">
+          <h2 id="learning-title">Learning</h2>
+          <p>Separating the money rules made them easy to test. It also made AI-written code safer to use: a change that breaks a rule fails a test before it reaches anyone’s ledger.</p>
+          <p>I also learned to leave AI out where it doesn’t help. Voice entry works on fixed rules because people need to trust what gets recorded.</p>
+        </section>
+
+        <a class="case-next" href="/work/ai-survey-cleaning/"><span>Next case study</span><strong>AI survey cleaning <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"/></svg></strong></a>
+      </div>
+    </div>
+
+    <section class="case-talk" aria-labelledby="talk-title">
+      <div class="container">
+        <h2 id="talk-title">Want to talk through this one?</h2>
+        <div class="contact-actions">
+          <a class="btn btn-blue" href="mailto:harshlthaker18@gmail.com?subject=Kitna">Email Me <svg class="icon" aria-hidden="true"><use href="/icons.svg#mail"/></svg></a>
+          <button class="btn" type="button" data-copy-email>Copy Email <svg class="icon" aria-hidden="true"><use href="/icons.svg#copy"/></svg></button>
+          <a class="btn" href="/Harsh_Thaker_Resume.pdf" target="_blank" rel="noopener">Résumé PDF <svg class="icon" aria-hidden="true"><use href="/icons.svg#file"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-name" href="/"><span class="monogram" aria-hidden="true">HT</span>Harsh Thaker · Survey, data-quality and AI products</a>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/harsh-t-665427222/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://github.com/harshT1818" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="/Harsh_Thaker_Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+        <button type="button" data-copy-email>Copy Email</button>
+      </div>
+      <a class="btn btn-sm btn-pink back-top" href="#main">Back to Top <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-up"/></svg></a>
+    </div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"/></svg><span class="toast-text"></span></div>
+</body>
+</html>

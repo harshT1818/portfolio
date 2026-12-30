@@ -1,8 +1,8 @@
 # Design system — Harsh Thaker portfolio
 
-Neo-brutalist pastel paper. The primary reference is thaisafernandes.com and the secondary is nicolasbackal.com. The page uses cream stock, 2px ink outlines, hard offset shadows and pastel blocks. Every piece of work is shown as the **workflow** it runs, and none of it is hidden behind a dropdown. Content must stay honest: no metric or claim the evidence can't back. See PRODUCT.md for why.
+Neo-brutalist pastel paper. The primary reference is thaisafernandes.com and the secondary is nicolasbackal.com. The page uses cream stock, 2px ink outlines, hard offset shadows and pastel blocks. The three flagship case studies lead with a short **brief** (problem, part played, result). Their pages keep the argument in the open and put supporting detail in expandable **artifacts**. Content must stay honest: no metric or claim the evidence can't back. See PRODUCT.md for why.
 
-Source of truth: `dist/styles.css` (tokens at the top) and `dist/app.js` (behaviour).
+Source of truth: `dist/styles.css` (tokens at the top), `dist/work/work.css` (case-study pages), `dist/lab/lab.css`, and `dist/site.js` (shared behaviour).
 
 ## Colour
 
@@ -23,7 +23,7 @@ Each card or tile sets `--c` (and features also set `--c2`) to one of the pastel
 
 - **Space Grotesk** (400–700) for everything. Buttons, nav, chips, stickers and labels are uppercase with tracking of .04–.08em.
 - **Space Mono** for step numbers, dates, metric notes and metadata.
-- Hero name: `clamp(56px, 9vw, 120px)`, uppercase, line-height .92.
+- Hero name: `clamp(48px, 6.6vw, 88px)`, uppercase. The specialisation line under it is sentence case at `clamp(25px, 2.9vw, 37px)`.
 - Section h2: `clamp(36px, 5vw, 56px)`, centred, with one word marked `.hl` (a pink underline bar that draws in).
 
 ## Shape and depth
@@ -39,10 +39,12 @@ Each card or tile sets `--c` (and features also set `--c2`) to one of the pastel
 
 - **Card** (`.card`): a pastel `card-band` with an icon tile that hangs over the band edge and an arrow button or status chip. The body holds the meta line, title, text, workflow, tags and a text link.
 - **Workflow** (`ol.flow[data-flow]`): numbered steps. It runs vertically in cards and horizontally (`.flow-wide`, five steps with arrow connectors) in feature rows. The last step (`.flow-out`) is the outcome and is filled with `--c`. `.flow-planned` uses dashed nodes and connectors for work that hasn't been built.
-- **Feature row** (`.feature`): media beside the body (secondary reference). The body holds the logo, title, a bold role line, the status chip, copy, the workflow, `.proof` evidence chips with a visible caveat, tags, and "Read Build Notes".
+- **Flagship row** (`.feature.flagship`): media beside the body. The body holds the case number, status, title, role line, `.brief`, a caveat on the evidence, tags and the link to the case study. Media without a real screenshot uses `.mock`, always captioned as an illustration.
+- **Case-study page** (`.case`): pastel header with facts, a sticky contents list, the brief, nine sections, `.case-table` (stacks into labelled rows on phones) and `.artifact` (`<details>`).
+- **Lab:** sliders, result tiles and two single-series step charts. They share one x axis and never one y axis. Every charted value is also in a table.
 - **Sticker** (`.sticker`): a tilted label above a section heading, taken from the reference.
 - **Marquee:** an ink band of honest skill phrases. It pauses on hover and stays static under reduced motion.
-- **Dialog:** case studies (`data-story`, data in app.js) and build notes, field notes and the metrics method (`data-doc`, from `<template id="doc-*">` in index.html). Each has a sticky contents list.
+- **Dialog:** secondary projects, field notes and the metrics method (`data-doc`, from `<template id="doc-*">` in index.html). Flagship case studies are pages, never dialogs. Each has a sticky contents list.
 
 ## Motion
 
@@ -55,10 +57,10 @@ Easing is `--ease` cubic-bezier(.16,1,.3,1) and `--spring` cubic-bezier(.34,1.56
 | Hero shapes drift and rotate with scroll | `.shape`, `--sy` from JS |
 | Marquee | `.marquee-track`, 38s linear, pauses on hover |
 | Section reveals: rise and un-rotate, sticker springs in, `.hl` bar draws | `[data-reveal]`, `[data-reveal-group]` |
-| Workflow assembly, then one highlight pass; replays on card hover | `.flow.is-armed / .is-on / .is-run` |
+| Workflow assembly, then one highlight pass | `.flow.is-armed / .is-on / .is-run` |
 | Count-up metrics | `[data-count]` |
 | Timeline rail draws | `.timeline.is-drawn` |
-| Card lift and press, icon tilt, arrow rotation, quarter tiles hop | hover states |
+| Card lift and press, icon tilt, quarter tiles hop | hover states |
 | Dialog springs in with a slight rotation | `dialog[open]` |
 | Toast springs up tilted | `.toast.is-visible` |
 | Theme change: circular reveal | View Transitions |

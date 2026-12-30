@@ -23,11 +23,13 @@ const server = http.createServer((request, response) => {
     response.writeHead(400);
     return response.end('Invalid request');
   }
-  const filename = path.resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
-  if (!filename.startsWith(root + path.sep)) {
+  let filename = path.resolve(root, '.' + pathname);
+  if (filename !== root && !filename.startsWith(root + path.sep)) {
     response.writeHead(403);
     return response.end('Forbidden');
   }
+  // Like Vercel: a folder URL serves its index.html, with or without the trailing slash.
+  if (fs.existsSync(filename) && fs.statSync(filename).isDirectory()) filename = path.join(filename, 'index.html');
   fs.readFile(filename, (error, data) => {
     if (error) {
       response.writeHead(404);
